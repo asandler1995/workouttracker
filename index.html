@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Train — 4-Day Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F2EFE9;--paper:#FFFFFF;--ink:#17160F;--ink2:#6B6860;--ink3:#AEAAA4;--rule:#E5E1DA;
+  --g:#1B4332;--gl:#D8F3E3;          /* green – strength */
+  --run:#7B3E00;--runl:#FEF0E0;      /* amber – run */
+  --bal:#1A3A5C;--ball:#DDEEFF;      /* navy – ballet */
+  --split:#6B2737;--splitl:#FDE8EC;  /* rose – splits */
+  --end:#2B4A2B;--endl:#E8F5E8;      /* dark green – endurance */
+  --r:8px;--sh:0 1px 4px rgba(0,0,0,.06),0 3px 12px rgba(0,0,0,.04);
+}
+html{font-size:14px}
+body{background:var(--bg);color:var(--ink);font-family:'Instrument Sans',sans-serif;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;color:inherit}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--rule);border-radius:2px}
+
+.shell{max-width:920px;margin:0 auto;padding:20px 18px 80px}
+
+/* NAV */
+.nav{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--rule);margin-bottom:22px}
+.logo{font-family:'Instrument Serif',serif;font-size:22px;letter-spacing:-.5px}
+.logo em{font-style:italic;color:var(--g)}
+.tabs{display:flex;gap:3px;background:var(--paper);padding:3px;border-radius:24px;box-shadow:var(--sh)}
+.tab{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;color:var(--ink2);transition:all .15s}
+.tab.on{background:var(--ink);color:#fff}.tab:hover:not(.on){color:var(--ink)}
+.view{display:none}.view.on{display:block}
+
+/* STATS */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:18px}
+@media(max-width:560px){.strip{grid-template-columns:repeat(2,1fr)}}
+.sc{background:var(--paper);border-radius:var(--r);padding:13px 15px;box-shadow:var(--sh)}
+.sc.hi{background:var(--g);color:#fff}
+.sc-l{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.sc.hi .sc-l{color:rgba(255,255,255,.55)}
+.sc-v{font-family:'Instrument Serif',serif;font-size:25px;line-height:1;color:var(--ink)}
+.sc.hi .sc-v{color:#fff}
+.sc-v sup{font-family:'Instrument Sans',sans-serif;font-size:10px;font-weight:500;color:var(--ink3)}
+.sc.hi .sc-v sup{color:rgba(255,255,255,.5)}
+.sc-h{font-size:10px;color:var(--ink3);margin-top:2px}
+.sc.hi .sc-h{color:rgba(255,255,255,.6)}
+
+/* NEXT */
+.next{background:var(--paper);border-radius:var(--r);padding:16px 20px;box-shadow:var(--sh);display:flex;align-items:center;gap:16px;margin-bottom:18px;border-left:3px solid var(--g)}
+.next-ico{width:44px;height:44px;border-radius:10px;background:var(--gl);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.next-inf{flex:1;min-width:0}
+.next-ey{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--g);margin-bottom:2px}
+.next-t{font-size:15px;font-weight:600;color:var(--ink)}
+.next-s{font-size:11px;color:var(--ink2);margin-top:1px}
+.next-btn{padding:8px 18px;background:var(--g);border-radius:20px;font-size:12px;font-weight:600;color:#fff;transition:opacity .15s;flex-shrink:0}
+.next-btn:hover{opacity:.82}
+
+/* WEEK GRID */
+.wlbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.wgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+@media(max-width:440px){.wgrid{grid-template-columns:repeat(4,1fr)}}
+.dc{background:var(--paper);border-radius:var(--r);padding:8px 4px;text-align:center;cursor:pointer;border:2px solid transparent;box-shadow:var(--sh);transition:all .15s}
+.dc:hover{border-color:var(--g);transform:translateY(-1px)}
+.dc.on{border-color:var(--g);background:var(--gl)}
+.dc.done .dchk{background:var(--g);color:#fff;border-color:var(--g)}
+.dc-d{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.dc-i{font-size:16px;margin-bottom:2px}
+.dc-n{font-size:8px;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:5px;min-height:20px}
+.dchk{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--rule);display:flex;align-items:center;justify-content:center;font-size:7px;color:transparent;margin:0 auto;transition:all .15s}
+
+/* HEATMAP */
+.hmap{background:var(--paper);border-radius:var(--r);padding:13px 16px;box-shadow:var(--sh);margin-bottom:16px}
+.hmap-g{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+.hc{aspect-ratio:1;border-radius:2px;background:var(--rule);position:relative;cursor:default}
+.hc.done{background:var(--g)}.hc.cur{background:var(--run);outline:2px solid var(--run);outline-offset:1px}
+.hc:hover::after{content:attr(data-t);position:absolute;bottom:calc(100%+4px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:9px;padding:3px 6px;border-radius:3px;white-space:nowrap;pointer-events:none;z-index:9}
+.hleg{display:flex;gap:12px;margin-top:8px}
+.hli{display:flex;align-items:center;gap:3px;font-size:10px;color:var(--ink3)}
+.hld{width:10px;height:10px;border-radius:2px}
+
+/* MUSCLE VOLUME GRID */
+.mvol-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:540px){.mvol-grid{grid-template-columns:1fr}}
+.mvol-card{background:var(--paper);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.mvol-title{font-size:12px;font-weight:600;margin-bottom:10px;color:var(--ink)}
+.mvol-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.mvol-label{font-size:11px;color:var(--ink2);width:120px;flex-shrink:0}
+.mvol-bar-bg{flex:1;background:var(--rule);border-radius:3px;height:6px;overflow:hidden}
+.mvol-bar-fill{height:100%;border-radius:3px;transition:width .4s}
+.mvol-count{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink3);width:32px;text-align:right;flex-shrink:0}
+
+/* PHASE TABS */
+.ph-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.ph-tab{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:500;color:var(--ink2);background:var(--paper);border:1.5px solid var(--rule);transition:all .15s}
+.ph-tab:hover{border-color:var(--ink2)}.ph-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wk-nav{display:flex;gap:6px;margin-top:5px}
+.wk-nb{padding:5px 13px;border:1px solid var(--rule);border-radius:20px;font-size:11px;color:var(--ink2);transition:all .15s}
+.wk-nb:hover{border-color:var(--ink);color:var(--ink)}
+
+/* SESSION */
+.back-btn{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2);margin-bottom:16px;padding:4px 0}
+.back-btn:hover{color:var(--ink)}
+.sh{background:var(--paper);border-radius:var(--r);padding:20px;margin-bottom:12px;box-shadow:var(--sh)}
+.sh-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-bottom:8px}
+.t-lift{background:var(--gl);color:var(--g)}.t-run{background:var(--runl);color:var(--run)}
+.t-ballet{background:#F0E8FF;color:#5B21B6}.t-rest{background:var(--bg);color:var(--ink3)}
+.sh-title{font-family:'Instrument Serif',serif;font-size:22px;font-style:italic;margin-bottom:2px}
+.sh-meta{font-size:11px;color:var(--ink2);margin-bottom:4px}
+.vol-summary{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.vs-pill{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1px;padding:3px 9px;border-radius:20px;background:var(--bg);color:var(--ink2);border:1px solid var(--rule)}
+.done-btn{padding:7px 18px;border-radius:20px;font-size:12px;font-weight:600;background:var(--gl);color:var(--g);border:1.5px solid var(--g);transition:all .15s}
+.done-btn.done,.done-btn:hover{background:var(--g);color:#fff}
+
+/* SECTION DIVIDER */
+.sec-div{display:flex;align-items:center;gap:10px;margin:16px 0 10px}
+.sec-div-label{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
+.sec-div-line{flex:1;height:1px;background:var(--rule)}
+.sec-div-badge{font-family:'JetBrains Mono',monospace;font-size:8px;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.sdb-core{background:#FFF0F0;color:#8B0000;border:1px solid #FFCDD2}
+.sdb-pilates{background:#F0E8FF;color:#5B21B6;border:1px solid #DDD0F7}
+.sdb-stretch{background:var(--splitl);color:var(--split);border:1px solid #F5C2CC}
+.sdb-insp{background:#FFF8DC;color:#7B5500;border:1px solid #F0E060}
+
+/* EXERCISE ROWS */
+.ex-list{display:flex;flex-direction:column;gap:6px;margin-bottom:4px}
+.ex-row{background:var(--paper);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);border:1.5px solid transparent;transition:border-color .15s}
+.ex-row.open{border-color:var(--rule)}
+.ex-head{display:flex;align-items:center;gap:10px;padding:11px 13px;cursor:pointer;transition:background .1s}
+.ex-head:hover{background:rgba(0,0,0,.012)}
+.ex-n{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink3);width:17px;text-align:center;flex-shrink:0}
+.ex-main{flex:1;min-width:0}
+.ex-name{font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ex-sub{font-size:10px;color:var(--ink3);margin-top:1px}
+.ex-bdg{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--g);background:var(--gl);padding:3px 8px;border-radius:4px;flex-shrink:0}
+.ex-arr{color:var(--ink3);font-size:10px;transition:transform .2s;flex-shrink:0}
+.ex-row.open .ex-arr{transform:rotate(180deg)}
+.ex-body{display:none;border-top:1px solid var(--rule);background:#FDFCFA}
+.ex-row.open .ex-body{display:block}
+
+/* BADGES */
+.tag-core{font-family:'JetBrains Mono',monospace;font-size:8px;background:#FFE8E8;color:#8B0000;padding:1px 5px;border-radius:3px}
+.tag-pilates{font-family:'JetBrains Mono',monospace;font-size:8px;background:#F0E8FF;color:#5B21B6;padding:1px 5px;border-radius:3px}
+.tag-stretch{font-family:'JetBrains Mono',monospace;font-size:8px;background:var(--splitl);color:var(--split);padding:1px 5px;border-radius:3px}
+.tag-bb{font-family:'JetBrains Mono',monospace;font-size:8px;background:#EAF4FB;color:#1A3A5C;padding:1px 5px;border-radius:3px;border:1px solid #BFD8EC}
+.tag-mm{font-family:'JetBrains Mono',monospace;font-size:8px;background:#FDE8EC;color:#6B2737;padding:1px 5px;border-radius:3px;border:1px solid #F5C2CC}
+.tag-swap{font-family:'JetBrains Mono',monospace;font-size:8px;background:#FFF8DC;color:#7B5500;padding:1px 5px;border-radius:3px}
+.swap-tog{font-size:10px;color:var(--ink3);padding:2px 7px;border:1px solid var(--rule);border-radius:3px;transition:all .15s;flex-shrink:0}
+.swap-tog:hover,.swap-tog.on{color:var(--run);border-color:var(--run);background:var(--runl)}
+
+/* COACHING / MUSCLES / TIPS */
+.coaching{font-size:11px;color:var(--ink2);background:var(--paper);border-left:2px solid var(--g);padding:8px 12px;margin:12px 12px 4px;line-height:1.6;font-style:italic;border-radius:0 4px 4px 0}
+.coaching.c-core{border-left-color:#8B0000}
+.coaching.c-pilates{border-left-color:#5B21B6}
+.coaching.c-stretch{border-left-color:var(--split)}
+
+.muscle-row{display:flex;flex-wrap:wrap;gap:4px;padding:4px 12px 8px}
+.muscle-chip{display:inline-flex;align-items:center;gap:3px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.5px;padding:2px 7px;border-radius:20px}
+.mc-p{background:#E8F4EC;color:#1B5E30;border:1px solid #C3E0CC}
+.mc-s{background:#F0F4F8;color:#3A5068;border:1px solid #D0DDE8}
+.mc-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.mc-p .mc-dot{background:#1B5E30}.mc-s .mc-dot{background:#3A5068}
+
+.tips-block{margin:0 12px 10px;background:var(--bg);border-radius:6px;overflow:hidden}
+.tips-hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;cursor:pointer}
+.tips-hdr:hover{background:rgba(0,0,0,.03)}
+.tips-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3)}
+.tips-arr{font-size:9px;color:var(--ink3);transition:transform .2s}
+.tips-block.open .tips-arr{transform:rotate(180deg)}
+.tips-body{display:none;padding:0 12px 10px}
+.tips-block.open .tips-body{display:block}
+.tip-item{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--rule);font-size:11px;color:var(--ink2);line-height:1.55}
+.tip-item:last-child{border-bottom:none}
+.tip-n{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;color:var(--g);flex-shrink:0;width:14px;margin-top:1px}
+
+/* SWAP UI */
+.swap-ui{display:none;margin:0 12px 10px;padding:10px 12px;background:var(--paper);border-radius:5px;border:1px solid var(--rule)}
+.swap-ui.open{display:block}
+.swap-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--run);margin-bottom:6px}
+.swap-r{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.swap-inp{flex:1;min-width:120px;background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:6px 9px;font-size:12px;outline:none;transition:border-color .15s}
+.swap-inp:focus{border-color:var(--run)}
+.swap-acts{display:flex;gap:5px}
+.swap-ok{padding:5px 12px;background:var(--run);color:#fff;border-radius:4px;font-size:11px;font-weight:600;transition:opacity .15s}
+.swap-ok:hover{opacity:.85}
+.swap-clr{padding:5px 12px;border:1px solid var(--rule);border-radius:4px;font-size:11px;color:var(--ink2);transition:all .15s}
+.swap-clr:hover{border-color:var(--ink2)}
+
+/* SET TABLE */
+.set-wrap{padding:0 12px 12px}
+.set-tbl{width:100%;border-collapse:collapse;margin-bottom:7px}
+.set-tbl th{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);padding:5px 5px;border-bottom:1px solid var(--rule);text-align:left}
+.set-tbl td{padding:6px 4px;border-bottom:1px solid var(--rule)}
+.set-tbl tr:last-child td{border-bottom:none}
+.set-tbl tr.sdone td{background:rgba(27,67,50,.04)}
+.sn{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink3);width:22px;text-align:center}
+.sp{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink3);width:80px}
+.si{background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:5px 6px;font-size:12px;font-weight:500;width:100%;outline:none;transition:border-color .15s;text-align:center}
+.si:focus{border-color:var(--g);background:var(--paper)}
+.si-n{text-align:left;font-size:10px;font-weight:400}
+.si-n::placeholder{color:var(--ink3)}
+.chk{width:23px;height:23px;border-radius:50%;border:1.5px solid var(--rule);display:flex;align-items:center;justify-content:center;font-size:9px;color:transparent;margin:auto;transition:all .15s}
+.chk:hover{border-color:var(--g)}.chk.done{background:var(--g);border-color:var(--g);color:#fff}
+.add-set{width:100%;padding:6px;border:1.5px dashed var(--rule);border-radius:5px;font-size:11px;color:var(--ink3);transition:all .15s}
+.add-set:hover{border-color:var(--g);color:var(--g)}
+
+/* OL TABLE */
+.ol-card{background:var(--paper);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin-bottom:12px}
+.card-h{padding:12px 16px;border-bottom:1px solid var(--rule)}
+.card-t{font-size:13px;font-weight:600;color:var(--ink)}
+.card-s{font-size:10px;color:var(--ink3);margin-top:1px}
+.olt{width:100%;border-collapse:collapse}
+.olt th{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);padding:8px 12px;background:#FDFCFA;border-bottom:1px solid var(--rule);text-align:left}
+.olt td{padding:10px 12px;border-bottom:1px solid var(--rule);font-size:11px}
+.olt tr:last-child td{border-bottom:none}
+.olt tr:hover td{background:#FDFCFA}
+.on-nm{font-weight:600;color:var(--ink);font-size:12px}
+.on-sb{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--ink3);margin-top:1px}
+.ov{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500}
+.op{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink3);margin-top:1px}
+.up{color:var(--g);font-weight:600}.dn{color:#8B2020;font-weight:600}.fl{color:var(--ink3)}
+.pr-p{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:7px;background:#FFF8DC;color:#7B5500;padding:1px 4px;border-radius:2px;border:1px solid rgba(123,85,0,.2);margin-left:3px;vertical-align:middle}
+.spark{display:flex;align-items:flex-end;gap:2px;height:20px}
+.spb{flex:1;border-radius:2px 2px 0 0;background:var(--rule);min-height:2px}
+.spb.h{background:var(--gl)}.spb.h:last-child{background:var(--g)}
+
+/* NOTES */
+.nc{background:var(--paper);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin-bottom:12px}
+.nb{padding:12px}
+.nta{width:100%;min-height:80px;resize:vertical;background:var(--bg);border:1px solid var(--rule);border-radius:5px;padding:9px 11px;font-size:12px;line-height:1.6;outline:none;transition:border-color .15s}
+.nta:focus{border-color:var(--g)}
+.nta::placeholder{color:var(--ink3);font-style:italic}
+.nft{display:flex;justify-content:flex-end;margin-top:7px}
+.sv-btn{padding:5px 16px;background:var(--g);color:#fff;border-radius:20px;font-size:11px;font-weight:600;transition:opacity .15s}
+.sv-btn:hover{opacity:.83}.sv-btn.saved{opacity:.55}
+.nh{margin-top:9px;display:flex;flex-direction:column;gap:4px}
+.ni{background:var(--bg);border-radius:4px;padding:8px 10px}
+.ni-d{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--ink3);letter-spacing:1px;margin-bottom:2px}
+.ni-t{font-size:11px;color:var(--ink2);line-height:1.5}
+
+/* PROGRESS */
+.pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+@media(max-width:480px){.pr-grid{grid-template-columns:1fr}}
+.pc{background:var(--paper);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.pc-t{font-size:13px;font-weight:600;margin-bottom:2px}
+.pc-s{font-size:10px;color:var(--ink3);margin-bottom:10px}
+.pb-bg{background:var(--rule);border-radius:3px;height:6px;overflow:hidden;margin-bottom:4px}
+.pb-f{height:100%;border-radius:3px;background:var(--g);transition:width .5s}
+.pb-p{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--g);font-weight:500}
+.bw-r{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.bw-i{flex:1;background:var(--bg);border:1px solid var(--rule);border-radius:5px;padding:6px 10px;font-size:13px;font-weight:500;outline:none;transition:border-color .15s}
+.bw-i:focus{border-color:var(--g)}
+.bw-b{padding:7px 13px;background:var(--ink);color:#fff;border-radius:5px;font-size:11px;font-weight:600;transition:opacity .15s}
+.bw-b:hover{opacity:.8}
+.bw-tags{display:flex;gap:4px;flex-wrap:wrap}
+.bw-tag{font-family:'JetBrains Mono',monospace;font-size:9px;background:var(--bg);color:var(--ink2);padding:2px 8px;border-radius:3px}
+
+/* SPECIAL CARD */
+.spl-card{background:var(--paper);border-radius:var(--r);padding:26px;text-align:center;box-shadow:var(--sh);margin-bottom:12px}
+.spl-ico{font-size:36px;margin-bottom:10px}
+.spl-title{font-family:'Instrument Serif',serif;font-size:20px;font-style:italic;margin-bottom:4px}
+.spl-sub{font-size:12px;color:var(--ink2);max-width:360px;margin:0 auto;line-height:1.7}
+
+/* RUN CARD */
+.run-card{background:var(--paper);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin-bottom:10px;border-left:3px solid var(--run)}
+.run-week-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.run-detail{font-size:11px;color:var(--ink2);line-height:1.6;margin-top:4px}
+.zone-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1px;padding:2px 7px;border-radius:20px;margin-right:5px}
+.z2{background:#E8F5E8;color:#2B4A2B}.z3{background:#FFF3E0;color:#7B3E00}
+.z4{background:#FFF0E0;color:#9B3000}.z5{background:#FFE8E8;color:#8B0000}
+
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.shell>*{animation:fu .25s ease both}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<div class="nav">
+  <div class="logo">train<em>.</em></div>
+  <div class="tabs">
+    <button class="tab on" onclick="sv('home',this)">Today</button>
+    <button class="tab" onclick="sv('plan',this)">Plan</button>
+    <button class="tab" onclick="sv('progress',this)">Progress</button>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="view on" id="v-home">
+  <div class="strip" id="strip"></div>
+  <div id="nextCard"></div>
+  <div class="wlbl">THIS WEEK</div>
+  <div class="wgrid" id="homeWk"></div>
+  <div class="wlbl">MUSCLE GROUP VOLUME THIS WEEK</div>
+  <div class="mvol-grid" id="mvolGrid"></div>
+  <div class="wlbl">16-WEEK CALENDAR</div>
+  <div class="hmap">
+    <div class="hmap-g" id="hmap"></div>
+    <div class="hleg">
+      <div class="hli"><div class="hld" style="background:var(--g)"></div>Done</div>
+      <div class="hli"><div class="hld" style="background:var(--run)"></div>Current</div>
+      <div class="hli"><div class="hld" style="background:var(--rule)"></div>Upcoming</div>
+    </div>
+  </div>
+</div>
+
+<!-- PLAN -->
+<div class="view" id="v-plan">
+  <div id="planBrowse">
+    <div class="ph-tabs" id="phTabs"></div>
+    <div class="wlbl" id="wkLabel">WEEK 1</div>
+    <div class="wgrid" id="planWk"></div>
+    <div class="wk-nav">
+      <button class="wk-nb" onclick="cwk(-1)">← Prev</button>
+      <button class="wk-nb" onclick="cwk(1)">Next →</button>
+    </div>
+  </div>
+  <div id="sessDetail" style="display:none"></div>
+</div>
+
+<!-- PROGRESS -->
+<div class="view" id="v-progress">
+  <div class="wlbl">BODY WEIGHT</div>
+  <div class="nc" style="margin-bottom:12px"><div class="nb">
+    <div class="bw-r">
+      <input class="bw-i" id="bwDate" type="date">
+      <input class="bw-i" id="bwVal" type="number" placeholder="lbs" step="0.1" style="flex:0 0 80px">
+      <button class="bw-b" onclick="logBW()">Log</button>
+    </div>
+    <div class="bw-tags" id="bwTags"></div>
+  </div></div>
+  <div class="wlbl">OVERVIEW</div>
+  <div class="pr-grid" id="prGrid"></div>
+  <div class="wlbl">PERSONAL RECORDS</div>
+  <div id="prBlock" style="background:var(--paper);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin-bottom:12px"></div>
+  <div class="wlbl">PHASE COMPLETION</div>
+  <div id="phBlk" style="background:var(--paper);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-bottom:12px"></div>
+</div>
+
+</div>
+<script>
+// ═══════════════════════════════════════════════════════
+// PROGRAM STRUCTURE
+// 4 strength days + 2 run days per week + Saturday ballet
+//
+// Mon — Upper Push + Horizontal Pull  (~60 min)
+//       Core: anti-extension (Dead Bug, Hollow Body, Ab Wheel)
+//       Pilates: Swan Dive prep, Thread the Needle
+//
+// Tue — Lower Hinge + Single-Leg       (~60 min)
+//       Core: anti-rotation (Pallof, Side Plank, Copenhagen)
+//       Pilates: Side-lying series, Single-Leg Teaser
+//
+// Wed — Run A  (structured, per phase plan)
+//
+// Thu — Upper Pull + Vertical Press    (~60 min)
+//       Core: rotational (Chop, Lift, Rolling series)
+//       Pilates: Spine Articulation, Teaser, Rolling Like a Ball
+//
+// Fri — Lower Squat + Power            (~60 min)
+//       Core: loaded stability (Carries, Landmine, Lateral Band)
+//       Pilates: Pilates Box Squats, Single-leg Bridges
+//
+// Sat — Ballet + Run B
+// Sun — Active Recovery
+//
+// MUSCLE VOLUME (sets/week):
+//   Chest:            Mon 8 sets
+//   Horizontal Pull:  Mon 6 sets  (rear delt/rhomboid/traps)
+//   Vertical Pull:    Thu 6 sets  (lats/biceps)
+//   Vertical Push:    Thu 4 sets  (shoulders)
+//   Triceps:          Mon 4 sets
+//   Biceps:           Thu 4 sets
+//   Glutes:           Tue 6 + Fri 4 = 10 sets
+//   Hamstrings:       Tue 6 sets
+//   Quads:            Fri 6 sets
+//   Hip Stabilizers:  Tue 4 + Fri 2 = 6 sets
+//   Calves:           Tue 3 + Fri 2 = 5 sets
+//   Core:             ~4 sets × 4 days = 16 integrated sets
+// ═══════════════════════════════════════════════════════
+
+const PHASES=[
+  {label:'Phase 1',sub:'Foundation',weeks:[1,2,3,4],c:'#1B4332',note:'Build the movement patterns. 3×10-12 compounds, controlled tempo. Core work matches your Pilates background.'},
+  {label:'Phase 2',sub:'Hypertrophy',weeks:[5,6,7,8],c:'#1D6FA4',note:'Increase load and volume. 4×8-10, supersets on accessories. Core adds resistance and instability progressions.'},
+  {label:'Phase 3',sub:'Peak',weeks:[9,10,11,12],c:'#7B3E00',note:'Heaviest phase. 4-5×5-6 compounds. Core work under fatigue. Runs hit VO2 max. Most visible change happens here.'},
+  {label:'Phase 4',sub:'Refine',weeks:[13,14,15,16],c:'#4A1942',note:'Taper volume, keep intensity. Body reveals the work. Core integrates into flow sequences.'},
+];
+const PW=w=>w<=4?0:w<=8?1:w<=12?2:3;
+
+const DAYS=['mon','tue','wed','thu','fri','sat','sun'];
+const DN={mon:'Mon',tue:'Tue',wed:'Wed',thu:'Thu',fri:'Fri',sat:'Sat',sun:'Sun'};
+const FN={mon:'Monday',tue:'Tuesday',wed:'Wednesday',thu:'Thursday',fri:'Friday',sat:'Saturday',sun:'Sunday'};
+
+// ── ENDURANCE PLAN ──────────────────────────────────────
+const RUNS={
+  wed:[
+    {w:1,type:'Easy Run',dist:'2.5 mi',zone:'Z2',detail:'Conversational pace. Aerobic base. No pressure — just move.'},
+    {w:2,type:'Easy Run',dist:'3 mi',zone:'Z2',detail:'Same easy pace. Building mileage base.'},
+    {w:3,type:'Tempo Run',dist:'2.5 mi',zone:'Z3',detail:'5 min warmup, 20 min at 7/10 effort, 5 min cooldown.'},
+    {w:4,type:'Tempo Run',dist:'3 mi',zone:'Z3',detail:'25 min at threshold pace. Aerobic base solidifying.'},
+    {w:5,type:'Threshold Intervals',dist:'3 mi',zone:'Z4',detail:'4×5 min hard / 2 min jog recovery.'},
+    {w:6,type:'Threshold Intervals',dist:'3.5 mi',zone:'Z4',detail:'5×5 min / 90s recovery. Harder. Good.'},
+    {w:7,type:'Threshold Intervals',dist:'4 mi',zone:'Z4',detail:'6×4 min / 90s easy. Lactate threshold moving up.'},
+    {w:8,type:'Tempo Run',dist:'4 mi',zone:'Z3',detail:'30 min at tempo. Deload week — back off intensity.'},
+    {w:9,type:'VO2 Max Intervals',dist:'3.5 mi',zone:'Z5',detail:'6×1 min all-out / 2 min walk. 8-9/10 effort. This is hard.'},
+    {w:10,type:'VO2 Max Intervals',dist:'4 mi',zone:'Z5',detail:'8×1 min / 2 min. Hardest run session of the program.'},
+    {w:11,type:'VO2 Max Intervals',dist:'4.5 mi',zone:'Z5',detail:'10×1 min / 90s. Peak intensity week.'},
+    {w:12,type:'Tempo Run',dist:'3.5 mi',zone:'Z3',detail:'30 min tempo. Deload intensity, maintain volume.'},
+    {w:13,type:'Race Pace Run',dist:'3 mi',zone:'Z3-4',detail:'Run at your target 5K pace. Feel strong and locked in.'},
+    {w:14,type:'Race Pace + Surges',dist:'3.5 mi',zone:'Z3-4',detail:'Race pace with 4×30s surge accelerations.'},
+    {w:15,type:'Easy Run',dist:'3 mi',zone:'Z2',detail:'Taper begins. Comfortable conversational pace.'},
+    {w:16,type:'Easy Run',dist:'2.5 mi',zone:'Z2',detail:'Final run. Enjoy it. You earned this.'},
+  ],
+  sat:[
+    {w:1,dist:'2 mi',zone:'Z2',detail:'Post-ballet. Easy. Ballet is the hard session today.'},
+    {w:2,dist:'2 mi',zone:'Z2',detail:'Post-ballet easy run.'},
+    {w:3,dist:'2.5 mi',zone:'Z2',detail:'Post-ballet easy.'},
+    {w:4,dist:'3 mi',zone:'Z2',detail:'Longest easy run so far. Assess fatigue.'},
+    {w:5,dist:'3 mi',zone:'Z2',detail:'Easy post-ballet.'},
+    {w:6,dist:'2.5 mi',zone:'Z3',detail:'20 min tempo if you have energy, otherwise easy.'},
+    {w:7,dist:'3.5 mi',zone:'Z2',detail:'Easy. High load week — protect recovery.'},
+    {w:8,dist:'3 mi',zone:'Z2',detail:'Easy post-ballet.'},
+    {w:9,dist:'3.5 mi',zone:'Z2',detail:'Easy post-ballet. Critical recovery run.'},
+    {w:10,dist:'3 mi',zone:'Z3',detail:'25 min tempo. Builds on VO2 base from Wed.'},
+    {w:11,dist:'4 mi',zone:'Z2',detail:'Longest easy run. Easy pace is mandatory.'},
+    {w:12,dist:'3 mi',zone:'Z2',detail:'Easy post-ballet.'},
+    {w:13,dist:'4 mi',zone:'Z2',detail:'Longest run of the program. Easy pace.'},
+    {w:14,dist:'3 mi',zone:'Z3',detail:'25 min tempo post-ballet.'},
+    {w:15,dist:'3 mi',zone:'Z2',detail:'Easy post-ballet.'},
+    {w:16,dist:'2 mi',zone:'Z2',detail:'Final easy run post-ballet. Enjoy.'},
+  ]
+};
+
+// ── SESSIONS ────────────────────────────────────────────
+const S_DATA={
+  mon:{name:'Upper Push + Pull',icon:'💪',type:'lift',dur:'~60 min',
+    muscles:{primary:['Chest','Rear Delt','Rhomboids'],secondary:['Triceps','Traps','Anterior Delt','Biceps']},
+    note:'Horizontal push and pull balanced in the same session. Every push has an equal pull — protects shoulder health and ensures balanced development.',
+    sections:[
+      {label:'A — PUSH', items:[
+        mk('bench','Barbell Bench Press','Flat · medium grip',
+          [{n:'Pectoralis Major',r:'p'},{n:'Anterior Deltoid',r:'p'},{n:'Triceps',r:'s'},{n:'Serratus Anterior',r:'s'}],
+          ['<strong>Retract and depress scapula</strong> before unracking — shoulder blades pinched back and down.',
+           '<strong>3-second descent</strong>, brief pause at chest, then drive. Slow eccentrics build more muscle.',
+           '<strong>Bar touches just below nipple line</strong>, not the clavicle. Path is slightly diagonal.',
+           '<strong>Drive your feet into the floor</strong> — lower body tension transfers into a stronger press.'],
+          4,'8-10','Anchor push movement. Treat like a max strength lift even at higher reps.'),
+        mk('incline','Incline DB Press','30° incline · dumbbells',
+          [{n:'Upper Pectoralis',r:'p'},{n:'Anterior Deltoid',r:'p'},{n:'Triceps',r:'s'}],
+          ['<strong>30° hits upper chest</strong>; 45° shifts to shoulder. Stay at 30° for chest emphasis.',
+           '<strong>Full stretch at the bottom</strong> — elbows slightly below bench level.',
+           '<strong>Don\'t touch DBs at top</strong> — keeps constant tension on the pec.',
+           '<strong>Pause 1 second at the chest</strong>. Eliminates bounce, doubles muscle tension.'],
+          3,'10-12','Upper chest focus. Paired with row — push then pull.'),
+        mk('dipweight','Weighted Tricep Dip','Parallel bars or bench · add load',
+          [{n:'Triceps (all heads)',r:'p'},{n:'Anterior Deltoid',r:'s'},{n:'Pectoralis Minor',r:'s'}],
+          ['<strong>Elbows travel straight back</strong> — not flaring out (shoulder stress).',
+           '<strong>Lower until upper arms are parallel to floor.</strong> No deeper without shoulder risk.',
+           '<strong>Add weight via belt or lap plate</strong> once bodyweight is easy. This is the strong arms lift.',
+           '<strong>Lean slightly forward</strong> for more chest; upright for pure triceps.'],
+          3,'10-12','Primary tricep compound. Add weight every 2 weeks — key strong arms marker.'),
+        mk('tricep_pushdown','Tricep Rope Pushdown','Cable · rope attachment · elbows pinned',
+          [{n:'Triceps Lateral Head',r:'p'},{n:'Triceps Medial Head',r:'p'},{n:'Anconeus',r:'s'}],
+          ['<strong>Elbows stay glued to your sides</strong> throughout — no swinging forward.',
+           '<strong>Spread the rope apart at the bottom</strong> — flaring the wrists maximally contracts the lateral head.',
+           '<strong>Full extension at the bottom.</strong> The tricep only fully contracts at complete elbow extension.',
+           '<strong>Slow 3-second return.</strong> The eccentric is where the size comes from.'],
+          3,'12-15','Isolation finisher. Rope pushdown hits the lateral head differently than dips — deeper contraction at the bottom.'),
+      ]},
+      {label:'B — PULL (HORIZONTAL)', items:[
+        mk('bbrow','Barbell Bent-Over Row','Overhand · 45° torso',
+          [{n:'Rhomboids',r:'p'},{n:'Mid Trapezius',r:'p'},{n:'Rear Deltoid',r:'s'},{n:'Biceps',r:'s'}],
+          ['<strong>Torso at 45°</strong>, not parallel to floor. Parallel = too much lower back.',
+           '<strong>Pull bar to lower sternum</strong> — not belly button (too low) or clavicle (too high).',
+           '<strong>Squeeze shoulder blades together at top</strong> — hold 1 second.',
+           '<strong>3-second controlled descent.</strong> The eccentric builds the back.'],
+          4,'8-10','Primary horizontal pull. Directly balances the bench press.'),
+        mk('facepull','Cable Face Pull','Rope · eye height',
+          [{n:'Rear Deltoid',r:'p'},{n:'External Rotators',r:'p'},{n:'Mid Trapezius',r:'s'}],
+          ['<strong>Pull rope to forehead</strong> — not chin. High pull = rear delt.',
+           '<strong>Externally rotate at finish</strong> — knuckles pointing behind you, elbows flared.',
+           '<strong>Never go heavy on face pulls.</strong> Moderate weight, perfect form every time.',
+           '<strong>This is your shoulder health insurance.</strong> Never skip it.'],
+          3,'15-20','Rear delt + external rotator health. Non-negotiable shoulder longevity exercise.'),
+        mk('dbpullover','DB Pullover','Flat bench · arms near-straight',
+          [{n:'Pectoralis Major (sternal)',r:'p'},{n:'Serratus Anterior',r:'p'},{n:'Lats',r:'s'}],
+          ['<strong>Arms nearly straight</strong> — slight elbow bend only.',
+           '<strong>Lower DB until deep chest and lat stretch.</strong> Feel both.',
+           '<strong>Press ribcage into bench</strong> throughout. No lifting the back.',
+           '<strong>Serratus activates at the top of the arc</strong> — focus on it returning to start.'],
+          3,'12-15','Unique serratus + chest + lat combo. No cable needed.'),
+      ]},
+      {label:'C — CORE: Anti-Extension', core:true, items:[
+        mkc('deadbug','Dead Bug','Contralateral · slow and controlled','pilates',
+          [{n:'Transverse Abdominis',r:'p'},{n:'Multifidus',r:'p'},{n:'Hip Flexors',r:'s'}],
+          ['<strong>Lower back stays glued to the floor</strong> — no air gap, ever.',
+           '<strong>Exhale fully as you lower each limb.</strong> This is Pilates imprinting.',
+           '<strong>Move at 4-second tempo.</strong> Speed defeats the purpose entirely.',
+           '<strong>Opposite arm and leg extend simultaneously</strong> — no hip rolling to compensate.'],
+          3,'10/side'),
+        mkc('abwheel','Ab Wheel Rollout','Knees now · progressing to toes','core',
+          [{n:'Rectus Abdominis',r:'p'},{n:'Transverse Abdominis',r:'p'},{n:'Lats',r:'s'}],
+          ['<strong>Brace before the wheel moves.</strong> Core tension is set first.',
+           '<strong>Exhale on the way out.</strong> Counter-intuitive but prevents back arching.',
+           '<strong>Stop before lower back arches.</strong> Range of motion is earned over weeks.',
+           '<strong>Knees for Phases 1-2; toes for Phases 3-4.</strong> The jump is large.'],
+          3,'8-12'),
+        mkc('jackknife','Jackknife','Pilates · supine · legs to ceiling and over','pilates',
+          [{n:'Rectus Abdominis',r:'p'},{n:'Transverse Abdominis',r:'p'},{n:'Spinal Flexors',r:'p'},{n:'Hip Flexors',r:'s'}],
+          ['<strong>Start supine, arms long by sides pressing into mat.</strong> Legs lift to ceiling.',
+           '<strong>Press arms down as you roll hips and legs overhead</strong> — peeling the spine off the mat one vertebra at a time.',
+           '<strong>At the top, legs are parallel to floor, hips directly over shoulders.</strong> Hold 2 seconds.',
+           '<strong>Roll back down with the same control</strong> — vertebra by vertebra. Never collapse.',
+           '<strong>This is a much deeper spinal contraction than Swan Dive</strong> — it demands full TA engagement to control the descent.'],
+          3,'8 controlled','Pilates Jackknife: deep spinal articulation + powerful anterior chain contraction. Replaces Swan Dive for greater core demand.'),
+      ]},
+      {label:'D — SPLITS STRETCH (8 min)', stretch:true, items:[
+        mkst('pigeon_l','Pigeon Pose — Left','2 min hold',['Hip Flexors','Piriformis']),
+        mkst('pigeon_r','Pigeon Pose — Right','2 min hold',['Hip Flexors','Piriformis']),
+        mkst('straddle','Seated Straddle Fold','90 sec',['Adductors','Hamstrings']),
+        mkst('butterfly','Butterfly Fold','60 sec',['Groin','Inner Thigh']),
+      ]},
+    ]},
+
+  tue:{name:'Lower Hinge + Single-Leg',icon:'🦵',type:'lift',dur:'~60 min',
+    muscles:{primary:['Hamstrings','Glutes','Hip Stabilizers'],secondary:['Calves','Core','Adductors','Balance']},
+    note:'Hip hinge and single-leg patterns. These are the most functional movement patterns for running, ballet, and split progress. Core work is anti-rotation — the hardest and most important core direction.',
+    sections:[
+      {label:'A — HINGE', items:[
+        mk('rdl','Romanian Deadlift','Barbell · hip hinge · hamstring stretch',
+          [{n:'Hamstrings',r:'p'},{n:'Glutes',r:'p'},{n:'Spinal Erectors',r:'s'},{n:'Adductors',r:'s'}],
+          ['<strong>Hip hinge, not a squat.</strong> Push hips back as if touching a wall behind you.',
+           '<strong>Bar stays in contact with your legs</strong> the entire descent. Drag it down.',
+           '<strong>Stop when you feel the hamstring stretch</strong> — your range is personal.',
+           '<strong>Neutral spine throughout.</strong> The moment it rounds, you\'ve gone too deep.'],
+          4,'6-8','Primary hinge. Sets the tone for the day. Protect the spine — every rep.'),
+        mk('hipthrust','Barbell Hip Thrust','Shoulders on bench · loaded',
+          [{n:'Gluteus Maximus',r:'p'},{n:'Hamstrings',r:'s'},{n:'Adductors',r:'s'}],
+          ['<strong>Upper back on bench at shoulder blade level.</strong> Not your neck.',
+           '<strong>Posterior pelvic tilt at the top</strong> — tuck tailbone. This IS the glute contraction.',
+           '<strong>Chin to chest throughout.</strong> Looking up hyperextends lumbar and reduces glutes.',
+           '<strong>Full hip lock at top, hold 1 second.</strong> Eliminates momentum.'],
+          4,'8-10','Best glute exercise proven by research. Load it heavy and consistently.'),
+      ]},
+      {label:'B — SINGLE-LEG', items:[
+        mk('slrdl','Single-Leg RDL (slow)','5-sec lowering · DB or barbell',
+          [{n:'Hamstrings',r:'p'},{n:'Glutes',r:'p'},{n:'Ankle Stabilizers',r:'s'},{n:'Deep Core',r:'s'}],
+          ['<strong>Free leg travels directly behind you</strong> — like a table leg extending.',
+           '<strong>5-second lowering count.</strong> Slow eccentric forces all stabilizers to fire.',
+           '<strong>Soft bend in standing knee.</strong> Locked knee turns off proprioceptors.',
+           '<strong>This is your ballet penché loaded.</strong> Same mechanics. Strengthen it here.'],
+          3,'8/side','Single-leg hinge — balance + hamstring + glute + proprioception in one.'),
+        mk('bss','Bulgarian Split Squat','DB loaded · rear foot elevated',
+          [{n:'Quadriceps',r:'p'},{n:'Glute Medius',r:'p'},{n:'Hip Flexors',r:'s'},{n:'Adductors',r:'s'}],
+          ['<strong>Front foot further forward = more glute.</strong> Closer = more quad.',
+           '<strong>Descend straight down</strong> — don\'t let the front knee drift past toes.',
+           '<strong>Go heavier each phase.</strong> This is a strength lift, not just a balance exercise.',
+           '<strong>Single-leg strength is the foundation of single-leg balance.</strong>'],
+          3,'8-10/side','Best unilateral leg movement. Direct balance + split depth carryover.'),
+        mk('sbhcurl','Swiss Ball Hamstring Curl','Feet on ball · hips bridged',
+          [{n:'Hamstrings',r:'p'},{n:'Gluteus Maximus',r:'p'},{n:'Calves',r:'s'},{n:'Core',r:'s'}],
+          ['<strong>Hips stay bridged the entire set.</strong> If they drop, stop.',
+           '<strong>Curl both heels toward glutes in a smooth arc.</strong> No jerking.',
+           '<strong>3 seconds to push the ball away.</strong> Eccentric = splits flexibility benefit.',
+           '<strong>Progress to single leg over time:</strong> curl both, extend one.'],
+          3,'10-12','Hamstring isolation + core stability. Eccentric loading builds splits range.'),
+      ]},
+      {label:'C — HIP STABILIZERS', items:[
+        mk('hipabduct','Cable Hip Abduction','Standing · ankle attachment',
+          [{n:'Gluteus Medius',r:'p'},{n:'Gluteus Minimus',r:'p'},{n:'TFL',r:'s'}],
+          ['<strong>Stand tall, no torso lean.</strong> Leaning is compensation.',
+           '<strong>2 sec out, 2 sec return.</strong> No swinging.',
+           '<strong>Feel the contraction in the outer hip</strong>, not lower back or quad.',
+           '<strong>Critical for ballet turnout and running gait.</strong>'],
+          3,'15-20/side','Direct ballet + running stabilizer. Never skip this.'),
+        mk('calfsl','Single-Leg Calf Raise','Step · full range · loaded',
+          [{n:'Gastrocnemius',r:'p'},{n:'Soleus',r:'s'},{n:'Achilles Tendon',r:'s'}],
+          ['<strong>Full range: deep stretch at the bottom</strong> — heel well below step edge.',
+           '<strong>Pause 1 second at top</strong>, fully plantar flexed.',
+           '<strong>Load with a DB in one hand</strong> when bodyweight is easy.',
+           '<strong>Critical for ballet relevé and run push-off.</strong>'],
+          3,'15-20/side'),
+        mk('tibraise','Tibialis Raise','Heels on step · toe raise',
+          [{n:'Tibialis Anterior',r:'p'},{n:'Extensor Digitorum Longus',r:'s'}],
+          ['<strong>Heels on step, back against wall.</strong> Raise toes toward shins fully.',
+           '<strong>Pause 1 sec at top.</strong> This muscle is always undertrained.',
+           '<strong>Your shin splint prevention exercise.</strong> Do not skip.',
+           '<strong>3 sets, 20-25 reps, every Tue without fail.</strong>'],
+          2,'20-25'),
+      ]},
+      {label:'D — CORE: Anti-Rotation', core:true, items:[
+        mkc('pallof','Pallof Press','Cable · chest height · anti-rotation','core',
+          [{n:'Obliques',r:'p'},{n:'Transverse Abdominis',r:'p'},{n:'Glute Med',r:'s'}],
+          ['<strong>Cable at chest height.</strong> Press straight out, hold 2 seconds.',
+           '<strong>No rotation at all.</strong> Any twist means the weight is too heavy.',
+           '<strong>Exhale on the press.</strong> Pilates pelvic floor engagement applies here.',
+           '<strong>This is the most functional core exercise for runners and dancers.</strong>'],
+          3,'12/side'),
+        mkc('sideplank','Side Plank with Hip Dip','Elbow support · controlled dip','pilates',
+          [{n:'Obliques',r:'p'},{n:'Glute Medius',r:'p'},{n:'Transverse Abdominis',r:'s'}],
+          ['<strong>Body forms one straight line.</strong> No sagging hips or lifted hips.',
+           '<strong>Slow hip dip to just below parallel</strong>, then press back up.',
+           '<strong>Stack feet or stagger</strong> — staggered is easier, stacked is harder.',
+           '<strong>Think of this as a lateral Pilates plank.</strong> Control is everything.'],
+          3,'10 dips/side'),
+        mkc('teaser','Teaser','Pilates · full · both legs · arms reach','pilates',
+          [{n:'Iliopsoas',r:'p'},{n:'Rectus Abdominis',r:'p'},{n:'Hip Flexors',r:'p'},{n:'Transverse Abdominis',r:'s'}],
+          ['<strong>Start supine, legs in tabletop or extended at 45°.</strong> Arms reach long by ears.',
+           '<strong>Inhale to prepare. Exhale: peel spine off mat and lift legs simultaneously</strong> — body forms a V.',
+           '<strong>Hold the V at the top for 2 full breaths.</strong> This is where the work is.',
+           '<strong>Inhale at the top. Exhale: articulate back down</strong> — control every vertebra.',
+           '<strong>The full Teaser requires total anterior chain integration.</strong> If the lower back grips, engage the TA harder.'],
+          3,'8 full'),
+      ]},
+      {label:'E — SPLITS STRETCH (8 min)', stretch:true, items:[
+        mkst('lowlunge','Low Lunge Hip Flexor','90 sec/side',['Hip Flexors','Psoas']),
+        mkst('halfsp','Half-Split Progression','60-90 sec/side',['Hamstrings','Hip Flexors']),
+        mkst('straddle2','Seated Straddle Fold','90 sec',['Adductors','Hamstrings']),
+        mkst('butterfly2','Butterfly Fold','60 sec',['Groin','Inner Thigh']),
+      ]},
+    ]},
+
+  wed:{name:'Run A',icon:'🏃',type:'run',dur:'Per phase plan',special:'run'},
+
+  thu:{name:'Upper Pull + Vertical Press',icon:'🏋️',type:'lift',dur:'~60 min',
+    muscles:{primary:['Lats','Rear Delt','Biceps'],secondary:['Anterior Delt','Lateral Delt','Traps','Rotator Cuff']},
+    note:'Vertical pulling is the pull-up training day. Every exercise here feeds directly toward your unassisted pull-up goal. Vertical pressing hits the shoulders fresh after two days off from Mon.',
+    sections:[
+      {label:'A — PULL-UP GOAL (Primary)', items:[
+        mk('pullup_prog','Pull-Up Progression','⟶ Week-by-week protocol below',
+          [{n:'Latissimus Dorsi',r:'p'},{n:'Biceps Brachii',r:'p'},{n:'Teres Major',r:'s'},{n:'Core Stabilizers',r:'s'}],
+          ['<strong>Dead hang start every rep.</strong> Full extension at the bottom. No half-reps.',
+           '<strong>Depress scapula before pulling</strong> — "pull shoulder blades into your back pockets."',
+           '<strong>Drive elbows to your hips</strong>, not just "pull up." Elbow-path activates lats.',
+           '<strong>Chin clears the bar at top.</strong> Chest-to-bar is the ultimate goal.'],
+          4,'Per protocol','#1 priority exercise on this day. Do it FIRST, fresh, with full focus.'),
+        mk('latp','Lat Pulldown','Wide grip · full stretch at top',
+          [{n:'Latissimus Dorsi',r:'p'},{n:'Teres Major',r:'p'},{n:'Biceps',r:'s'},{n:'Lower Traps',r:'s'}],
+          ['<strong>Full stretch at the top</strong> — let shoulder blades rise before pulling.',
+           '<strong>Pull bar to upper chest</strong>, not chin. Leaning back too far shifts load to biceps.',
+           '<strong>Drive elbows toward your hips</strong> on the way down — same cue as pull-ups.',
+           '<strong>Squeeze lats hard at bottom</strong>, hold 1 second.'],
+          3,'10-12','Lat builder that directly transfers to pull-up strength.'),
+        mk('sarow','Single-Arm DB Row','Elbow drives to hip',
+          [{n:'Latissimus Dorsi',r:'p'},{n:'Lower Trapezius',r:'p'},{n:'Rear Deltoid',r:'s'},{n:'Biceps',r:'s'}],
+          ['<strong>Drive elbow toward hip</strong>, not ceiling. Hip-path = lats. Ceiling-path = traps.',
+           '<strong>Allow slight torso rotation at top</strong> for full lat contraction.',
+           '<strong>Feel the lat stretch at the bottom.</strong> Let arm fully extend.',
+           '<strong>Go heavy here.</strong> Single arm allows more load than barbell row.'],
+          3,'10-12/side'),
+      ]},
+      {label:'B — VERTICAL PRESS + SHOULDER', items:[
+        mk('ohp','Standing Overhead Press','Barbell · strict · no leg drive',
+          [{n:'Anterior Deltoid',r:'p'},{n:'Lateral Deltoid',r:'p'},{n:'Triceps',r:'s'},{n:'Upper Traps',r:'s'}],
+          ['<strong>Bar starts on upper chest, elbows slightly in front.</strong>',
+           '<strong>Press in a straight vertical line</strong> — push your head through the window at lockout.',
+           '<strong>Ribs down, glutes squeezed.</strong> No lower back arch — that\'s compensation.',
+           '<strong>Add weight every 2 weeks.</strong> Key "strong arms" progress marker.'],
+          4,'6-8','Vertical press hits shoulders + triceps fresh. Separate day from bench = no shoulder fatigue.'),
+        mk('lateral','DB Lateral Raise','Slight forward lean · high reps',
+          [{n:'Lateral Deltoid',r:'p'},{n:'Supraspinatus',r:'s'},{n:'Upper Traps',r:'s'}],
+          ['<strong>Lead with elbows, not hands.</strong>',
+           '<strong>Stop at shoulder height.</strong> Going higher loads traps, not lateral delt.',
+           '<strong>Slight internal rotation</strong> — think pouring water from a jug.',
+           '<strong>Use lighter weight than you think.</strong> Most people\'s lateral delts immediately compensate.'],
+          4,'15-20','Shoulder cap volume. High reps, high frequency, always.'),
+        mk('ytw','Y-T-W-L Raises','Prone on incline bench · 2.5-5 lbs',
+          [{n:'Lower Trapezius',r:'p'},{n:'Rear Deltoid',r:'p'},{n:'External Rotators',r:'s'}],
+          ['<strong>Use 2.5-5 lbs maximum.</strong> If these burn immediately, scapular stability is a critical weak point.',
+           '<strong>Y at 30° overhead. T horizontal. W elbows bent externally rotated. L elbows at sides.</strong>',
+           '<strong>Pause 2 seconds at top of each position.</strong> The pause trains the stabilizers.',
+           '<strong>This exercise predicts shoulder injury risk.</strong> Never skip.'],
+          3,'12 each'),
+        mk('bandpullapart','Band Pull-Apart','Resistance band · overhand then underhand',
+          [{n:'Rear Deltoid',r:'p'},{n:'Middle Trapezius',r:'p'},{n:'Rhomboids',r:'s'},{n:'External Rotators',r:'s'}],
+          ['<strong>Arms completely straight throughout.</strong> Any elbow bend shifts load to biceps.',
+           '<strong>Pull through your full range</strong> — band should reach your chest at full stretch.',
+           '<strong>Do overhand then immediately underhand</strong> each set — hits both rear delt and traps.',
+           '<strong>Can be done daily.</strong> 50-100 reps/day is therapeutic and reasonable.'],
+          3,'20-25','Rotator cuff + rear delt daily health. Clean replacement for Cuban Press.'),
+      ]},
+      {label:'C — BICEPS + GRIP', items:[
+        mk('barbellcurl','Barbell Curl','Standing · supinated · strict',
+          [{n:'Biceps Brachii',r:'p'},{n:'Brachialis',r:'s'},{n:'Forearm Flexors',r:'s'}],
+          ['<strong>Elbows stay pinned at your sides</strong> throughout — no swinging the elbows forward.',
+           '<strong>Supinated grip the entire time.</strong> Full supination maximizes bicep recruitment.',
+           '<strong>Squeeze hard at the top</strong> — hold 1 second at peak contraction.',
+           '<strong>3-second eccentric on the way down.</strong> Most bicep growth happens here.'],
+          3,'10-12','Primary bicep compound. Heavier loading than any dumbbell curl variation.'),
+        mk('zottman','Zottman Curl','Supinate up · pronate down · DB',
+          [{n:'Biceps Brachii',r:'p'},{n:'Brachialis',r:'p'},{n:'Brachioradialis',r:'s'},{n:'Forearm Flexors',r:'s'}],
+          ['<strong>Supinated on the way up</strong> — maximum bicep activation.',
+           '<strong>Pronate at the top before lowering.</strong> Now brachioradialis works the eccentric.',
+           '<strong>3 seconds down with pronated grip.</strong> Where forearm strength is built.',
+           '<strong>This single exercise replaces three</strong> — standard curl + hammer curl + reverse curl.'],
+          3,'10-12'),
+        mk('dedhang','Dead Hang','Bar or rings · max time tracked',
+          [{n:'Forearm Flexors',r:'p'},{n:'Latissimus Dorsi',r:'s'},{n:'Rotator Cuff',r:'s'}],
+          ['<strong>Full passive hang.</strong> Let shoulders open up and spine decompress.',
+           '<strong>Breathe slowly and steadily.</strong> Holding breath shortens your time significantly.',
+           '<strong>Record your time every session.</strong> Grip strength = pull-up readiness.',
+           '<strong>Goal: 90 seconds.</strong> Most people who can dead hang 90s can do 3 pull-ups.'],
+          3,'Max time'),
+      ]},
+      {label:'D — CORE: Weighted (Strength + Pilates)', core:true, items:[
+        mkc('dbchop','Weighted DB Chop','DB or plate · high to low · both sides','core',
+          [{n:'Obliques',r:'p'},{n:'Transverse Abdominis',r:'p'},{n:'Hip Rotators',r:'s'},{n:'Lats',r:'s'}],
+          ['<strong>Hold one dumbbell with both hands.</strong> Start high at one shoulder, chop diagonally to the opposite hip.',
+           '<strong>Rotate from the thoracic spine</strong> — hips stay square, the rotation is above the pelvis.',
+           '<strong>Go heavier than you think.</strong> 15-25 lbs is a reasonable working range. The load is what makes this a strength exercise.',
+           '<strong>Controlled return against the weight</strong> — the eccentric phase builds oblique strength.',
+           '<strong>Direct carryover to ballet turns and running arm drive.</strong>'],
+          3,'12/side','Weighted rotational chop. Heavier DB = more oblique strength demand. Progress the load every 2 weeks.'),
+        mkc('inclinecurl','Incline Bench Weighted Curl-Up','Incline bench · plate at chest · crunch up','core',
+          [{n:'Rectus Abdominis',r:'p'},{n:'Obliques',r:'s'},{n:'Transverse Abdominis',r:'s'}],
+          ['<strong>Set bench to 30-45°, sit with feet anchored at the top, recline back.</strong>',
+           '<strong>Hold a plate (10-25 lbs) pressed to your chest or behind your head.</strong> Behind the head = harder.',
+           '<strong>Curl up using only your abs</strong> — do not pull with the neck. Think of bringing ribs toward hips.',
+           '<strong>Full extension back down at the bottom.</strong> The stretch at the bottom of each rep is where the eccentric load is.',
+           '<strong>This is a weighted Pilates curl-up on a 45° incline.</strong> Longer range of motion than a flat crunch — significantly more effective.'],
+          3,'12-15','Incline adds range of motion flat crunches lack. The weighted load forces real strength adaptation.'),
+        mkc('wtdbridge','Weighted Glute Bridge + Overhead Reach','Plate overhead · bridge up · hold','pilates',
+          [{n:'Transverse Abdominis',r:'p'},{n:'Gluteus Maximus',r:'p'},{n:'Spinal Stabilizers',r:'s'},{n:'Shoulder Stabilizers',r:'s'}],
+          ['<strong>Lie supine, knees bent. Hold a plate (10-15 lbs) with straight arms directly overhead.</strong>',
+           '<strong>Bridge up to full hip extension</strong> while keeping the plate vertical — do not let it drift toward the floor.',
+           '<strong>The overhead plate creates an anterior chain pull</strong> while the glutes drive posterior extension. Both must fire simultaneously.',
+           '<strong>Hold at the top for 2 seconds.</strong> This is where the deep stabilizer co-contraction peaks.',
+           '<strong>This is Pilates Bridge loaded.</strong> The overhead weight doubles the core demand — you cannot just squeeze your glutes through it.'],
+          3,'12','Weighted bridge + overhead reach — anterior and posterior chain fire against each other simultaneously. My choice as the third weighted core exercise.'),
+      ]},
+      {label:'E — SPLITS STRETCH (8 min)', stretch:true, items:[
+        mkst('pigeon_l2','Pigeon Pose — Left','2 min',['Hip Flexors','Piriformis']),
+        mkst('pigeon_r2','Pigeon Pose — Right','2 min',['Hip Flexors','Piriformis']),
+        mkst('halfsp2','Half-Split Progression','60-90 sec/side',['Hamstrings','Hip Flexors']),
+        mkst('butterfly3','Butterfly Fold','60 sec',['Groin','Inner Thigh']),
+      ]},
+    ]},
+
+  fri:{name:'Lower Squat + Power',icon:'⚡',type:'lift',dur:'~60 min',
+    muscles:{primary:['Quadriceps','Glutes'],secondary:['Calves','Hip Stabilizers','Core','Full Body (power)']},
+    note:'Squat pattern and power work. Quads receive their primary weekly volume here. Power exercises at the end train explosive force production — critical for running economy and jump height in ballet.',
+    sections:[
+      {label:'A — SQUAT', items:[
+        mk('squat','Barbell Back Squat','High bar · break parallel',
+          [{n:'Quadriceps',r:'p'},{n:'Glutes',r:'p'},{n:'Adductors',r:'s'},{n:'Spinal Erectors',r:'s'}],
+          ['<strong>High bar: bar rests on upper traps.</strong> Elbows drive forward and up.',
+           '<strong>Break parallel on every rep.</strong> Hip crease below top of knee.',
+           '<strong>Knees track over toes.</strong> Pilates neutral spine + hard brace before descent.',
+           '<strong>Drive through whole foot on the way up.</strong> Heel, ball, and big toe all in contact.'],
+          4,'5-6','King movement. Most important progressive overload lift of the week.'),
+        mk('gobsquat','Goblet Squat','KB or DB · deep · splits prep',
+          [{n:'Quadriceps',r:'p'},{n:'Glutes',r:'p'},{n:'Adductors',r:'s'},{n:'Spinal Erectors',r:'s'}],
+          ['<strong>Hold KB at chest, elbows inside knees at the bottom.</strong>',
+           '<strong>Sit into the squat</strong> — between your heels, not on top of them.',
+           '<strong>Heels elevated slightly if needed.</strong> A wedge or plates help until ankle mobility improves.',
+           '<strong>Best deep squat mobility exercise.</strong> Hip flexors open with every rep.'],
+          3,'12-15','Deep squat + mobility. Direct splits prep for hip flexors.'),
+        mk('legext','Leg Extension (VMO focus)','Toes externally rotated · slow eccentric',
+          [{n:'Vastus Medialis (VMO)',r:'p'},{n:'Rectus Femoris',r:'s'},{n:'Vastus Lateralis',r:'s'}],
+          ['<strong>Toes slightly externally rotated</strong> — biases VMO (teardrop muscle).',
+           '<strong>Slow eccentric — 3-4 seconds lowering.</strong> Eccentric quad work = knee health.',
+           '<strong>Full extension at top with 1-sec hold.</strong> Last 10° = pure VMO.',
+           '<strong>VMO weakness is a major cause of knee pain in runners.</strong>'],
+          3,'15'),
+      ]},
+      {label:'B — HIP STABILIZERS', items:[
+        mk('clamshell','Banded Clamshell','Mini band · side-lying · slow',
+          [{n:'Glute Medius',r:'p'},{n:'Glute Minimus',r:'p'},{n:'Piriformis',r:'s'}],
+          ['<strong>Band above knees. Lie on side, knees bent at 45°.</strong>',
+           '<strong>Open the top knee against the band</strong> — rotate from the hip, not the waist.',
+           '<strong>Pause 1 second at top.</strong> Squeeze the outer glute hard.',
+           '<strong>Slow, deliberate, 20-25 reps.</strong> This is a Madeline Moves staple for good reason.'],
+          3,'20-25/side','Direct ballet turnout strengthener. Piriformis + glute med loaded.'),
+        mk('calfsl2','Seated Calf Raise','Machine or DB on knees',
+          [{n:'Soleus',r:'p'},{n:'Gastrocnemius',r:'s'}],
+          ['<strong>Seated = soleus emphasis.</strong> Bent knee changes the calf recruitment.',
+           '<strong>Full range: deep stretch at bottom, full rise at top.</strong>',
+           '<strong>Slow eccentric, 3 seconds down.</strong>'],
+          2,'15-20'),
+      ]},
+      {label:'C — POWER', items:[
+        mk('kbswing','Kettlebell Swing','Two-hand · hip-driven · 20 reps',
+          [{n:'Gluteus Maximus',r:'p'},{n:'Hamstrings',r:'p'},{n:'Lats',r:'s'},{n:'Core',r:'s'}],
+          ['<strong>Hip hinge, not a squat.</strong> Bell goes back between legs, not down toward floor.',
+           '<strong>Hip snap drives the bell.</strong> Arms are just ropes — they don\'t pull.',
+           '<strong>Stand fully tall at top</strong> — glutes squeezed, hips locked.',
+           '<strong>Your Pilates posterior chain awareness is your advantage here.</strong>'],
+          4,'20'),
+        mk('boxjump','Box Jump','20-24 inch box · land soft',
+          [{n:'Quadriceps',r:'p'},{n:'Gluteus Maximus',r:'p'},{n:'Calves',r:'s'}],
+          ['<strong>Soft landing: toes → midfoot → heels,</strong> ending in partial squat. Never land stiff.',
+           '<strong>Step down — do not jump down.</strong> Achilles stress accumulates from repeated landings.',
+           '<strong>Full hip extension at takeoff.</strong> Jumping from a half-squat reduces power.',
+           '<strong>Reset completely between reps.</strong> Quality over speed.'],
+          4,'5'),
+        mk('medslam','Med Ball Slam','Full extension then slam',
+          [{n:'Latissimus Dorsi',r:'p'},{n:'Obliques',r:'p'},{n:'Deltoids',r:'s'}],
+          ['<strong>Full extension overhead first</strong> — rise onto toes, arms long.',
+           '<strong>Drive into full flexion on the slam.</strong> Hinge at hips, round the back.',
+           '<strong>Put intention into every slam.</strong> This is power + stress release.'],
+          3,'10'),
+      ]},
+      {label:'D — CORE: Loaded Stability', core:true, items:[
+        mkc('suitcase','Suitcase Carry','Single heavy DB · 30m walk · resist lean','core',
+          [{n:'Obliques',r:'p'},{n:'Quadratus Lumborum',r:'p'},{n:'Glute Med',r:'s'}],
+          ['<strong>Weight should feel like it\'s pulling you sideways</strong> — that tension is the point.',
+           '<strong>Tall posture, ribs down.</strong> Do not let the loaded side drop even 1 cm.',
+           '<strong>Shoulders level throughout.</strong> If one rises or falls, reduce weight.',
+           '<strong>Walk with normal gait.</strong>'],
+          3,'30m each side'),
+        mkc('seatedhipab','Seated Hip Abduction','Machine or band around knees · seated','core',
+          [{n:'Glute Medius',r:'p'},{n:'Glute Minimus',r:'p'},{n:'Piriformis',r:'s'}],
+          ['<strong>Sit upright, feet flat on the floor</strong> — no leaning back to cheat.',
+           '<strong>Push knees apart against the machine pads or band</strong> — slow 2-sec open, 2-sec return.',
+           '<strong>Pause 1 second at full abduction.</strong> Squeeze the outer glutes hard.',
+           '<strong>This takes zero floor space.</strong> Pure glute med isolation — same benefit as band walks, no walking required.'],
+          3,'20/side','Glute med isolation seated. Zero walking space needed — same muscle as band walk, cleaner setup.'),
+        mkc('copenhag','Copenhagen Plank','Top leg on bench · side plank','pilates',
+          [{n:'Adductors',r:'p'},{n:'Obliques',r:'p'},{n:'Glute Med',r:'s'}],
+          ['<strong>Top leg drives into bench.</strong> That\'s what loads the adductor.',
+           '<strong>Hips stacked.</strong> No rolling forward or back.',
+           '<strong>Your most direct ballet core exercise</strong> — adductors and obliques together.',
+           '<strong>Start with bottom knee on ground if needed.</strong>'],
+          3,'20-25 sec/side'),
+      ]},
+      {label:'E — SPLITS STRETCH (8 min)', stretch:true, items:[
+        mkst('pigeon_l3','Pigeon Pose — Left','2 min',['Hip Flexors','Piriformis']),
+        mkst('pigeon_r3','Pigeon Pose — Right','2 min',['Hip Flexors','Piriformis']),
+        mkst('halfsp3','Half-Split Progression','60-90 sec/side',['Hamstrings','Hip Flexors']),
+        mkst('straddle3','Seated Straddle Fold','90 sec',['Adductors','Hamstrings']),
+      ]},
+    ]},
+
+  sat:{name:'Ballet + Run B',icon:'🩰',type:'ballet',dur:'Ballet 60-90 min + Run',special:'ballet',
+    phaseNotes:[
+      'Phase 1: Full barre. Reinforce Pilates neutral spine. Run 2 mi easy post-class.',
+      'Phase 2: Add 10 min pre-class: 3×30s relevé holds, attitude holds. Run 2.5 mi tempo or easy.',
+      'Phase 3: Petit allegro as HIIT. Adagio as loaded stretch. Run 3.5 mi easy — don\'t double hard efforts.',
+      'Phase 4: Full combinations + artistry. Run 2-3 mi easy. Enjoy what you\'ve built.',
+    ],
+    focus:['Hip External Rotators','Intrinsic Foot Muscles','Tibialis Posterior','Deep Spinal Stabilizers','Single-Leg Proprioception','Adductors / Abductors']},
+
+  sun:{name:'Active Recovery',icon:'🌿',type:'rest',dur:'Optional',special:'rest'},
+};
+
+// PULL-UP PROTOCOL
+const PU_PROTOCOL=[
+  {w:1,p:'Assisted Machine',sr:'4×8',f:'Start at -60 lbs assist. Establish baseline.',at:60},
+  {w:2,p:'Assisted Machine',sr:'4×8',f:'-55 lbs. -5 lbs from Week 1.',at:55},
+  {w:3,p:'Assisted Machine',sr:'4×9',f:'-50 lbs. Add a rep.',at:50},
+  {w:4,p:'Assisted Machine',sr:'4×9',f:'-45 lbs. Test: 1 unassisted?',at:45},
+  {w:5,p:'Thick Band',sr:'4×6',f:'Heavy band. Full ROM every rep.',at:null},
+  {w:6,p:'Thick Band',sr:'4×7',f:'Same band. Add a rep.',at:null},
+  {w:7,p:'Medium Band',sr:'4×6',f:'Thinner band. Expect fewer reps.',at:null},
+  {w:8,p:'Medium Band',sr:'4×7',f:'Can you do 1 without?',at:null},
+  {w:9,p:'Negatives',sr:'4×5',f:'Jump to top, lower 6-8 sec. Best strength builder.',at:null},
+  {w:10,p:'Negatives',sr:'4×6',f:'Lower in 8 sec. Full hang at bottom.',at:null},
+  {w:11,p:'Negatives + Thin Band',sr:'3×5 neg + 2×3 band',f:'Combine. Test 1 full unassisted.',at:null},
+  {w:12,p:'Negatives + Attempts',sr:'3×5 neg + max',f:'3 full attempts per session. Breakthrough week.',at:null},
+  {w:13,p:'Grease the Groove',sr:'2-3 reps every 45 min',f:'Neurological adaptation day.',at:null},
+  {w:14,p:'Grease the Groove',sr:'3-4 reps every 45 min',f:'Should be doing unassisted now.',at:null},
+  {w:15,p:'Max Rep Sets',sr:'3×max',f:'Max reps each set. Rest 3 min between.',at:null},
+  {w:16,p:'Max Rep Sets',sr:'4×max',f:'Goal: 3+ reps per set. Test day!',at:null},
+];
+
+// MUSCLE VOLUME TRACKING
+const MUSCLE_TARGETS={
+  'Chest':{wk_sets:8,days:['mon'],color:'#1B5E30'},
+  'Horizontal Pull':{wk_sets:10,days:['mon'],color:'#1A3A5C'},
+  'Vertical Pull':{wk_sets:10,days:['thu'],color:'#2D5A8E'},
+  'Shoulders':{wk_sets:8,days:['mon','thu'],color:'#7B3E00'},
+  'Triceps':{wk_sets:7,days:['mon'],color:'#6B2737'},
+  'Biceps':{wk_sets:7,days:['thu'],color:'#4A1942'},
+  'Glutes':{wk_sets:10,days:['tue','fri'],color:'#2B4A2B'},
+  'Hamstrings':{wk_sets:10,days:['tue'],color:'#3A5068'},
+  'Quads':{wk_sets:9,days:['fri'],color:'#5B3A7E'},
+  'Core':{wk_sets:12,days:['mon','tue','thu','fri'],color:'#8B0000'},
+};
+
+// ─── helpers ─────────────────────────────────────────────
+function mk(id,n,sub,muscles,tips,sets,reps,note=''){
+  return {id,n,sub,muscles,tips,sets,reps,note};
+}
+function mkc(id,n,sub,kind,muscles,tips,sets,reps){
+  return {id,n,sub,muscles,tips,sets,reps,isCore:true,kind};
+}
+function mkst(id,n,sub,mArr){
+  return {id,n,sub,muscles:mArr.map(m=>({n:m,r:'p'})),tips:[],sets:1,reps:sub,isStretch:true};
+}
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let ST={
+  planWeek:1,sessOpen:null,logs:{},swaps:{},dayDone:{},notes:{},noteHist:{},
+  bwLog:[],openEx:{},startDate:null,puDone:{},puLog:{},
+  splitsLog:{left:[],right:[],straddle:[]},balLog:{},endDone:{},runHist:[],
+};
+function lsLoad(){try{const d=localStorage.getItem('train_v6');if(d)ST={...ST,...JSON.parse(d)}}catch(e){}}
+function lsSave(){try{localStorage.setItem('train_v6',JSON.stringify(ST))}catch(e){}}
+
+// ─── metrics ──────────────────────────────────────────
+function curWk(){
+  if(!ST.startDate)return 1;
+  return Math.min(Math.max(Math.floor((new Date()-new Date(ST.startDate))/(7*864e5))+1,1),16);
+}
+function wkStr(){
+  let s=0;for(let w=curWk();w>=1;w--){
+    if(DAYS.filter(d=>ST.dayDone[dk(w,d)]).length>=4)s++;else break;
+  }return s;
+}
+function totalDone(){return Object.values(ST.dayDone).filter(Boolean).length}
+function volWk(){
+  const cw=curWk();let v=0;
+  DAYS.forEach(d=>{
+    const sess=S_DATA[d];if(!sess?.sections)return;
+    sess.sections.forEach(sec=>sec.items?.forEach(ex=>{
+      const sc=gsc(cw,d,ex);
+      for(let i=1;i<=sc;i++){const e=ST.logs[lk(cw,d,ex.id,i)];if(e?.done&&e.w&&e.r)v+=parseFloat(e.w)*(parseInt(e.r)||1);}
+    }));
+  });return Math.round(v);
+}
+function nextRec(){
+  const cw=curWk();
+  for(let w=cw;w<=16;w++)
+    for(const d of DAYS)
+      if(!ST.dayDone[dk(w,d)]&&S_DATA[d].type!=='rest')return{w,d,s:S_DATA[d]};
+  return null;
+}
+function gsc(w,d,ex){return ST[`sc_${w}_${d}_${ex.id}`]||ex.sets}
+function lk(w,d,id,i){return`${w}_${d}_${id}_${i}`}
+function swk(w,d,id){return`sw_${w}_${d}_${id}`}
+function dk(w,d){return`w${w}_${d}`}
+function getPrev(w,d,id,i){
+  for(let ww=w-1;ww>=1;ww--){const e=ST.logs[lk(ww,d,id,i)];if(e?.done&&e.w)return e;}return null;
+}
+function getATB(d,id){
+  let b=null;
+  for(let w=1;w<=16;w++){
+    const sess=S_DATA[d];if(!sess?.sections)continue;
+    let sc=3;sess.sections.forEach(sec=>sec.items?.forEach(ex=>{if(ex.id===id)sc=gsc(w,d,ex)}));
+    for(let i=1;i<=sc;i++){
+      const e=ST.logs[lk(w,d,id,i)];
+      if(e?.done&&e.w&&e.r){const v=parseFloat(e.w)*(parseInt(e.r)||1);if(!b||v>b.vol)b={...e,vol:v,week:w};}
+    }
+  }return b;
+}
+function findEx(day,id){
+  const sess=S_DATA[day];if(!sess?.sections)return null;
+  for(const sec of sess.sections)
+    for(const ex of sec.items||[])
+      if(ex.id===id)return ex;
+  return null;
+}
+function muscleVolumeThisWeek(){
+  const cw=curWk();
+  const vol={};
+  Object.keys(MUSCLE_TARGETS).forEach(k=>vol[k]=0);
+  DAYS.forEach(d=>{
+    if(!ST.dayDone[dk(cw,d)])return;
+    const sess=S_DATA[d];if(!sess?.sections)return;
+    sess.sections.forEach(sec=>{
+      if(sec.stretch)return;
+      (sec.items||[]).forEach(ex=>{
+        const sc=gsc(cw,d,ex);
+        let cnt=0;
+        for(let i=1;i<=sc;i++){const e=ST.logs[lk(cw,d,ex.id,i)];if(e?.done)cnt++;}
+        if(cnt===0)return;
+        if(ex.isCore)vol['Core']=(vol['Core']||0)+cnt;
+        (ex.muscles||[]).forEach(mu=>{
+          if(mu.r==='p'){
+            const key=Object.keys(MUSCLE_TARGETS).find(k=>k.toLowerCase().includes(mu.n.toLowerCase().split(' ')[0].toLowerCase()));
+            if(key)vol[key]=(vol[key]||0)+cnt;
+          }
+        });
+      });
+    });
+  });
+  return vol;
+}
+
+// ═══════════════════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════════════════
+function renderHome(){
+  const cw=curWk(),str=wkStr(),tot=totalDone(),vol=volWk();
+  document.getElementById('strip').innerHTML=`
+    <div class="sc hi"><div class="sc-l">Week Streak</div><div class="sc-v">${str}<sup>wk</sup></div><div class="sc-h">${str>0?'🔥'.repeat(Math.min(str,5))+' keep going':'Start your streak'}</div></div>
+    <div class="sc"><div class="sc-l">Sessions Done</div><div class="sc-v">${tot}<sup>/${16*6}</sup></div><div class="sc-h">${Math.round(tot/(16*6)*100)}% complete</div></div>
+    <div class="sc"><div class="sc-l">Week ${cw} / 16</div><div class="sc-v">${PHASES[PW(cw)].sub}<sup style="font-size:9px"></sup></div><div class="sc-h">${PHASES[PW(cw)].label}</div></div>
+    <div class="sc"><div class="sc-l">Volume This Week</div><div class="sc-v">${vol>0?vol.toLocaleString():'—'}<sup>${vol>0?'lbs':''}</sup></div><div class="sc-h">${vol>0?'Total lifted':'Log sets to track'}</div></div>`;
+
+  const nx=nextRec();
+  document.getElementById('nextCard').innerHTML=nx?`
+    <div class="next">
+      <div class="next-ico">${nx.s.icon}</div>
+      <div class="next-inf">
+        <div class="next-ey">Next Session</div>
+        <div class="next-t">Week ${nx.w} · ${FN[nx.d]} — ${nx.s.name}</div>
+        <div class="next-s">${nx.s.dur} · ${PHASES[PW(nx.w)].sub}</div>
+      </div>
+      <button class="next-btn" onclick="openSess(${nx.w},'${nx.d}')">Open →</button>
+    </div>`:`<div class="next"><div class="next-ico">🏆</div><div class="next-inf"><div class="next-ey">Program Complete</div><div class="next-t">All 16 weeks finished. Extraordinary work.</div></div></div>`;
+
+  document.getElementById('homeWk').innerHTML=DAYS.map(d=>{
+    const s=S_DATA[d],done=ST.dayDone[dk(cw,d)],isN=nx&&nx.w===cw&&nx.d===d;
+    return`<div class="dc${done?' done':''}${isN?' on':''}" onclick="openSess(${cw},'${d}')">
+      <div class="dc-d">${DN[d]}</div><div class="dc-i">${s.icon}</div>
+      <div class="dc-n">${s.name}</div><div class="dchk">${done?'✓':''}</div></div>`;
+  }).join('');
+
+  // Muscle volume grid
+  const mv=muscleVolumeThisWeek();
+  const mvg=document.getElementById('mvolGrid');
+  const groups=[
+    {title:'Upper Body (Push)',muscles:['Chest','Shoulders','Triceps']},
+    {title:'Upper Body (Pull)',muscles:['Horizontal Pull','Vertical Pull','Biceps']},
+    {title:'Lower Body',muscles:['Glutes','Hamstrings','Quads']},
+    {title:'Core & Stability',muscles:['Core']},
+  ];
+  mvg.innerHTML=groups.map(g=>`
+    <div class="mvol-card">
+      <div class="mvol-title">${g.title}</div>
+      ${g.muscles.map(m=>{
+        const tgt=MUSCLE_TARGETS[m];if(!tgt)return'';
+        const done=mv[m]||0;
+        const pct=Math.min(done/tgt.wk_sets*100,100);
+        return`<div class="mvol-row">
+          <div class="mvol-label">${m}</div>
+          <div class="mvol-bar-bg"><div class="mvol-bar-fill" style="width:${pct}%;background:${tgt.color}"></div></div>
+          <div class="mvol-count" style="color:${tgt.color}">${done}/${tgt.wk_sets}</div>
+        </div>`;
+      }).join('')}
+    </div>`).join('');
+
+  // Heatmap
+  const pairs=[];for(let w=1;w<=16;w++)DAYS.filter(d=>d!=='sun').forEach(d=>pairs.push({w,d}));
+  document.getElementById('hmap').innerHTML=pairs.slice(0,96).map(({w,d})=>{
+    const done=ST.dayDone[dk(w,d)],isc=w===cw&&nx&&nx.d===d&&!done;
+    return`<div class="hc${done?' done':''}${isc?' cur':''}" data-t="W${w} ${DN[d]}: ${S_DATA[d].name}"></div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+// PLAN BROWSE
+// ═══════════════════════════════════════════════════════
+function renderBrowse(){
+  document.getElementById('phTabs').innerHTML=PHASES.map((p,i)=>`
+    <button class="ph-tab${ST.planWeek>=p.weeks[0]&&ST.planWeek<=p.weeks[p.weeks.length-1]?' on':''}" onclick="setPh(${p.weeks[0]})">${p.label}: ${p.sub}</button>`).join('');
+  document.getElementById('wkLabel').textContent=`WEEK ${ST.planWeek} — ${PHASES[PW(ST.planWeek)].sub.toUpperCase()}`;
+  const nx=nextRec();
+  document.getElementById('planWk').innerHTML=DAYS.map(d=>{
+    const s=S_DATA[d],done=ST.dayDone[dk(ST.planWeek,d)],isN=nx&&nx.w===ST.planWeek&&nx.d===d;
+    return`<div class="dc${done?' done':''}${isN?' on':''}" onclick="openSess(${ST.planWeek},'${d}')">
+      <div class="dc-d">${DN[d]}</div><div class="dc-i">${s.icon}</div>
+      <div class="dc-n">${s.name}</div><div class="dchk">${done?'✓':''}</div></div>`;
+  }).join('');
+}
+function setPh(w){ST.planWeek=w;renderBrowse()}
+function cwk(dir){ST.planWeek=Math.max(1,Math.min(16,ST.planWeek+dir));renderBrowse()}
+
+// ═══════════════════════════════════════════════════════
+// SESSION DETAIL
+// ═══════════════════════════════════════════════════════
+function openSess(w,d){
+  ST.sessOpen={w,d};lsSave();
+  sv('plan',document.querySelector('.tab:nth-child(2)'));
+  document.getElementById('planBrowse').style.display='none';
+  document.getElementById('sessDetail').style.display='block';
+  renderSess(w,d);
+}
+function closeSess(){
+  document.getElementById('planBrowse').style.display='block';
+  document.getElementById('sessDetail').style.display='none';
+  ST.sessOpen=null;renderBrowse();
+}
+
+function renderSess(w,d){
+  const sess=S_DATA[d],ph=PHASES[PW(w)],done=ST.dayDone[dk(w,d)];
+  const det=document.getElementById('sessDetail');
+
+  if(sess.special==='rest'){
+    det.innerHTML=`<button class="back-btn" onclick="closeSess()">← Back</button>
+      <div class="spl-card"><div class="spl-ico">🌿</div><div class="spl-title">Active Recovery</div>
+      <div class="spl-sub">Full rest, or optional 20-30 min walk / yoga / foam rolling. Muscle grows on rest days. Prioritize sleep and protein.</div></div>
+      ${notesHTML(w,d)}`;attachNotes(w,d);return;
+  }
+
+  if(sess.special==='run'){
+    const runInfo=RUNS.wed[w-1];
+    const zClass={Z2:'z2',Z3:'z3',Z4:'z4',Z5:'z5'}[runInfo?.zone]||'z2';
+    det.innerHTML=`<button class="back-btn" onclick="closeSess()">← Back</button>
+      <div class="sh">
+        <div class="sh-tag t-run">RUN A · ${ph.sub.toUpperCase()}</div>
+        <div class="sh-title">Wednesday Run</div>
+        <div class="sh-meta">Week ${w} · Wednesday · ${sess.dur}</div>
+        ${runInfo?`<div class="run-card">
+          <div class="run-week-title"><span class="zone-badge ${zClass}">${runInfo.zone}</span>${runInfo.type} — ${runInfo.dist}</div>
+          <div class="run-detail">${runInfo.detail}</div>
+        </div>`:''}
+        <div class="sess-actions" style="margin-top:12px">
+          <button class="done-btn${done?' done':''}" onclick="togDone(${w},'${d}')">${done?'✓ Completed':'Mark Complete'}</button>
+        </div>
+      </div>${notesHTML(w,d)}`;attachNotes(w,d);return;
+  }
+
+  if(sess.special==='ballet'){
+    const pn=sess.phaseNotes[PW(w)];
+    const satRun=RUNS.sat[w-1];
+    const zClass={Z2:'z2',Z3:'z3',Z4:'z4',Z5:'z5'}[satRun?.zone]||'z2';
+    det.innerHTML=`<button class="back-btn" onclick="closeSess()">← Back</button>
+      <div class="sh">
+        <div class="sh-tag t-ballet">BALLET + RUN · ${ph.sub.toUpperCase()}</div>
+        <div class="sh-title">Ballet + Run B</div>
+        <div class="sh-meta">Week ${w} · Saturday · ${sess.dur}</div>
+        <div style="font-size:12px;color:var(--ink2);margin-bottom:12px;line-height:1.7"><strong>${ph.label}:</strong> ${pn}</div>
+        <div style="margin-bottom:12px">${sess.focus.map(f=>`<span style="display:inline-block;margin:2px;padding:3px 9px;border-radius:20px;font-size:10px;background:var(--bg);color:var(--ink2)">${f}</span>`).join('')}</div>
+        ${satRun?`<div class="run-card">
+          <div class="run-week-title"><span class="zone-badge ${zClass}">${satRun.zone}</span>Post-Ballet Run — ${satRun.dist}</div>
+          <div class="run-detail">${satRun.detail}</div>
+        </div>`:''}
+        <button class="done-btn${done?' done':''}" onclick="togDone(${w},'${d}')" style="margin-top:12px">${done?'✓ Completed':'Mark Complete'}</button>
+      </div>${notesHTML(w,d)}`;attachNotes(w,d);return;
+  }
+
+  // Build exercise HTML
+  let exHTML='';
+  sess.sections.forEach(sec=>{
+    const isCo=sec.core,isSt=sec.stretch;
+    let badge='';
+    if(sec.items?.[0]?.isCore){
+      const k=sec.items[0].kind;
+      badge=k==='pilates'?'<span class="sec-div-badge sdb-pilates">PILATES + CORE</span>':'<span class="sec-div-badge sdb-core">INTEGRATED CORE</span>';
+    }
+    if(isSt)badge='<span class="sec-div-badge sdb-stretch">SPLITS STRETCH</span>';
+
+    exHTML+=`<div class="sec-div"><div class="sec-div-label">${sec.label}</div>${badge?badge:'<div class="sec-div-line"></div>'}</div>`;
+    exHTML+=`<div class="ex-list">`;
+    (sec.items||[]).forEach((ex,i)=>{
+      const swap=ST.swaps[swk(w,d,ex.id)];
+      const dn=swap?swap.n:ex.n;
+      const ds=swap?swap.s:ex.sub;
+      const sc=gsc(w,d,ex);
+      const isOpen=ST.openEx[`${w}_${d}_${ex.id}`];
+      exHTML+=buildExHTML(w,d,ex,dn,ds,sc,isOpen,swap,i+1);
+    });
+    exHTML+=`</div>`;
+  });
+
+  const mList=sess.muscles;
+  det.innerHTML=`<button class="back-btn" onclick="closeSess()">← Back</button>
+    <div class="sh">
+      <div class="sh-tag t-lift">${sess.name.toUpperCase()} · ${ph.sub.toUpperCase()}</div>
+      <div class="sh-title">${sess.name}</div>
+      <div class="sh-meta">Week ${w} · ${FN[d]} · ${sess.dur}</div>
+      <div class="vol-summary">
+        ${mList.primary.map(m=>`<span class="vs-pill" style="background:var(--gl);color:var(--g);border-color:var(--gl)">${m}</span>`).join('')}
+        ${mList.secondary.map(m=>`<span class="vs-pill">${m}</span>`).join('')}
+      </div>
+      <div style="font-size:11px;color:var(--ink2);margin-bottom:12px;line-height:1.6;padding:8px 12px;background:var(--bg);border-radius:5px">${sess.note}</div>
+      <button class="done-btn${done?' done':''}" id="doneMain" onclick="togDone(${w},'${d}')">${done?'✓ Completed':'Mark Complete'}</button>
+    </div>
+    ${exHTML}
+    ${renderOL(w,d,sess)}
+    ${notesHTML(w,d)}`;
+
+  sess.sections.forEach(sec=>(sec.items||[]).forEach(ex=>buildSetRows(w,d,ex,gsc(w,d,ex))));
+  attachNotes(w,d);
+}
+
+function buildExHTML(w,d,ex,dn,ds,sc,isOpen,swap,num){
+  const isCo=ex.isCore,isSt=ex.isStretch;
+  let badges='';
+  if(swap)badges+='<span class="tag-swap">SWAP</span>';
+  if(isCo&&ex.kind==='pilates')badges+='<span class="tag-pilates">PILATES</span>';
+  else if(isCo)badges+='<span class="tag-core">CORE</span>';
+  if(isSt)badges+='<span class="tag-stretch">STRETCH</span>';
+
+  const muscles=(ex.muscles||[]).map(mu=>`<span class="muscle-chip mc-${mu.r==='p'?'p':'s'}"><span class="mc-dot"></span>${mu.n}</span>`).join('');
+
+  const tips=ex.tips?.length?`<div class="tips-block" id="tips_${ex.id}">
+    <div class="tips-hdr" onclick="togTips('${ex.id}')">
+      <div class="tips-lbl">📋 FORM TIPS</div><div class="tips-arr">▾</div>
+    </div>
+    <div class="tips-body">${ex.tips.map((t,i)=>`<div class="tip-item"><div class="tip-n">${i+1}</div><div>${t}</div></div>`).join('')}</div>
+  </div>`:'';
+
+  const coachC=isCo&&ex.kind==='pilates'?'c-pilates':isCo?'c-core':isSt?'c-stretch':'';
+
+  return`<div class="ex-row${isOpen?' open':''}" id="exrow_${ex.id}">
+    <div class="ex-head" onclick="togEx('${w}','${d}','${ex.id}')">
+      <div class="ex-n">${num}</div>
+      <div class="ex-main">
+        <div class="ex-name">${dn} ${badges}</div>
+        <div class="ex-sub">${ds}</div>
+      </div>
+      <div class="ex-bdg">${sc}×${ex.reps}</div>
+      ${!isCo&&!isSt?`<button class="swap-tog${swap?' on':''}" onclick="event.stopPropagation();togSwapUI('${ex.id}')" title="Swap">⇄</button>`:''}
+      <div class="ex-arr">▾</div>
+    </div>
+    <div class="ex-body" id="exbody_${ex.id}">
+      ${ex.note?`<div class="coaching ${coachC}">${ex.note||ex.n}</div>`:''}
+      ${muscles?`<div class="muscle-row">${muscles}</div>`:''}
+      ${tips}
+      ${!isCo&&!isSt?`<div class="swap-ui" id="swapui_${ex.id}">
+        <div class="swap-lbl">Replace Exercise</div>
+        <div class="swap-r">
+          <input class="swap-inp" id="swn_${ex.id}" placeholder="New exercise name" value="${swap?swap.n:''}">
+          <input class="swap-inp" id="sws_${ex.id}" placeholder="Variation / notes" value="${swap?swap.s:''}">
+        </div>
+        <div class="swap-acts">
+          <button class="swap-ok" onclick="confirmSwap('${w}','${d}','${ex.id}')">Confirm</button>
+          <button class="swap-clr" onclick="clearSwap('${w}','${d}','${ex.id}')">Clear</button>
+        </div>
+      </div>`:''}
+      <div class="set-wrap">
+        <table class="set-tbl">
+          <thead><tr><th class="sn">#</th><th class="sp">Previous</th><th>Weight</th><th>Reps</th><th>Notes</th><th style="width:30px;text-align:center">✓</th></tr></thead>
+          <tbody id="sb_${ex.id}"></tbody>
+        </table>
+        <button class="add-set" onclick="addSet('${w}','${d}','${ex.id}')">+ Add set</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildSetRows(w,d,ex,sc){
+  const tb=document.getElementById(`sb_${ex.id}`);if(!tb)return;
+  tb.innerHTML='';
+  for(let i=1;i<=sc;i++){
+    const k=lk(w,d,ex.id,i),e=ST.logs[k]||{},prev=getPrev(w,d,ex.id,i);
+    const tr=document.createElement('tr');
+    tr.className=e.done?'sdone':'';tr.id=`str_${ex.id}_${i}`;
+    tr.innerHTML=`<td class="sn">${i}</td><td class="sp">${prev?`${prev.w}×${prev.r}`:'—'}</td>
+      <td style="width:74px"><input class="si" type="number" placeholder="lbs" value="${e.w||''}" oninput="logF('${w}','${d}','${ex.id}',${i},'w',this.value)"></td>
+      <td style="width:64px"><input class="si" type="number" placeholder="reps" value="${e.r||''}" oninput="logF('${w}','${d}','${ex.id}',${i},'r',this.value)"></td>
+      <td><input class="si si-n" placeholder="RPE, feel…" value="${e.n||''}" oninput="logF('${w}','${d}','${ex.id}',${i},'n',this.value)"></td>
+      <td style="text-align:center"><button class="chk${e.done?' done':''}" id="chk_${ex.id}_${i}" onclick="togSet('${w}','${d}','${ex.id}',${i})">${e.done?'✓':''}</button></td>`;
+    tb.appendChild(tr);
+  }
+}
+
+// ─── interactions ─────────────────────────────────────
+function togEx(w,d,id){const r=document.getElementById(`exrow_${id}`);if(!r)return;const o=r.classList.toggle('open');ST.openEx[`${w}_${d}_${id}`]=o;lsSave()}
+function togSwapUI(id){document.getElementById(`swapui_${id}`)?.classList.toggle('open')}
+function togTips(id){document.getElementById(`tips_${id}`)?.classList.toggle('open')}
+function logF(w,d,id,i,f,v){const k=lk(w,d,id,i);if(!ST.logs[k])ST.logs[k]={};ST.logs[k][f]=v;lsSave()}
+function togSet(w,d,id,i){
+  const k=lk(w,d,id,i);if(!ST.logs[k])ST.logs[k]={};ST.logs[k].done=!ST.logs[k].done;lsSave();
+  const b=document.getElementById(`chk_${id}_${i}`);const r=document.getElementById(`str_${id}_${i}`);
+  if(b){b.classList.toggle('done',ST.logs[k].done);b.textContent=ST.logs[k].done?'✓':'';}
+  if(r)r.className=ST.logs[k].done?'sdone':'';
+}
+function addSet(w,d,id){
+  const ex=findEx(d,id);if(!ex)return;const c=gsc(w,d,ex);ST[`sc_${w}_${d}_${id}`]=c+1;lsSave();
+  buildSetRows(w,d,ex,c+1);const b=document.querySelector(`#exrow_${id} .ex-bdg`);if(b)b.textContent=`${c+1}×${ex.reps}`;
+}
+function confirmSwap(w,d,id){
+  const n=document.getElementById(`swn_${id}`)?.value.trim(),s=document.getElementById(`sws_${id}`)?.value.trim();
+  if(!n)return;ST.swaps[swk(w,d,id)]={n,s:s||'Custom'};lsSave();renderSess(w,d);
+}
+function clearSwap(w,d,id){delete ST.swaps[swk(w,d,id)];lsSave();renderSess(w,d)}
+function togDone(w,d){const k=dk(w,d);ST.dayDone[k]=!ST.dayDone[k];lsSave();renderSess(w,d);renderHome()}
+
+// ─── overload ─────────────────────────────────────────
+function renderOL(w,d,sess){
+  const allEx=[];
+  (sess.sections||[]).forEach(sec=>{if(!sec.stretch)sec.items?.forEach(ex=>{if(!ex.isCore&&!ex.isStretch)allEx.push({ex,d});})});
+  if(!allEx.length)return'';
+  const rows=allEx.map(({ex})=>{
+    const sc=gsc(w,d,ex);
+    let tw=null;
+    for(let i=1;i<=sc;i++){const e=ST.logs[lk(w,d,ex.id,i)];if(e?.done&&e.w&&e.r){const v=parseFloat(e.w)*(parseInt(e.r)||1);if(!tw||v>tw.v)tw={...e,v};}}
+    let lw=null;
+    if(w>1){const psc=ST[`sc_${w-1}_${d}_${ex.id}`]||ex.sets;for(let i=1;i<=psc;i++){const e=ST.logs[lk(w-1,d,ex.id,i)];if(e?.done&&e.w&&e.r){const v=parseFloat(e.w)*(parseInt(e.r)||1);if(!lw||v>lw.v)lw={...e,v};}}}
+    const trend=[];
+    for(let ww=1;ww<=16;ww++){const sc2=ST[`sc_${ww}_${d}_${ex.id}`]||ex.sets;let best=0;for(let i=1;i<=sc2;i++){const e=ST.logs[lk(ww,d,ex.id,i)];if(e?.done&&e.w&&e.r)best=Math.max(best,parseFloat(e.w)*(parseInt(e.r)||1));}trend.push(best);}
+    const mx=Math.max(...trend,1);
+    const spark=trend.map((v,i)=>`<div class="spb${v>0?' h':''}" style="height:${Math.max(2,Math.round(v/mx*18))}px"></div>`).join('');
+    let chg='<span class="fl">—</span>';
+    if(tw&&lw){const diff=tw.v-lw.v,p=Math.round(Math.abs(diff)/lw.v*100);chg=diff>0?`<span class="up">↑${p}%</span>`:diff<0?`<span class="dn">↓${p}%</span>`:`<span class="fl">=</span>`;}
+    const isPR=tw&&trend.slice(0,Math.max(0,w-1)).every(v=>v<=tw.v)&&tw.v>0;
+    const swap=ST.swaps[swk(w,d,ex.id)];const dn=swap?swap.n:ex.n;
+    return`<tr><td><div class="on-nm">${dn}${isPR?'<span class="pr-p">PR</span>':''}</div><div class="on-sb">${ex.sub}</div></td>
+      <td>${tw?`<div class="ov">${tw.w}lb×${tw.r}</div><div class="op">vol ${Math.round(tw.v)}</div>`:'<div class="op">—</div>'}</td>
+      <td>${chg}</td><td><div class="spark">${spark}</div></td></tr>`;
+  }).join('');
+  return`<div class="ol-card"><div class="card-h"><div class="card-t">Progressive Overload</div><div class="card-s">Best set vs last week · PR = personal record this week</div></div>
+    <table class="olt"><thead><tr><th>Exercise</th><th>This Week</th><th>Change</th><th>Trend</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+// ─── notes ─────────────────────────────────────────────
+function notesHTML(w,d){
+  const k=dk(w,d),cur=ST.notes[k]||'',hist=(ST.noteHist[k]||[]).slice().reverse().slice(0,3);
+  return`<div class="nc"><div class="card-h"><div class="card-t">Session Notes</div><div class="card-s">Energy, PRs, how it felt</div></div>
+    <div class="nb">
+      <textarea class="nta" id="nta_${w}_${d}" placeholder="Energy level, form notes, PRs, anything worth remembering…">${cur}</textarea>
+      <div class="nft"><button class="sv-btn" id="nsv_${w}_${d}" onclick="saveNote('${w}','${d}')">Save</button></div>
+      ${hist.length?`<div class="nh">${hist.map(n=>`<div class="ni"><div class="ni-d">${n.d}</div><div class="ni-t">${n.t}</div></div>`).join('')}</div>`:''}
+    </div></div>`;
+}
+function attachNotes(w,d){
+  const ta=document.getElementById(`nta_${w}_${d}`);
+  if(ta)ta.addEventListener('input',()=>{ST.notes[dk(w,d)]=ta.value;lsSave()});
+}
+function saveNote(w,d){
+  const ta=document.getElementById(`nta_${w}_${d}`);if(!ta||!ta.value.trim())return;
+  const k=dk(w,d);if(!ST.noteHist[k])ST.noteHist[k]=[];
+  ST.noteHist[k].push({d:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}),t:ta.value.trim()});
+  ST.notes[k]=ta.value;lsSave();
+  const b=document.getElementById(`nsv_${w}_${d}`);
+  if(b){b.textContent='✓ Saved';b.classList.add('saved');setTimeout(()=>{b.textContent='Save';b.classList.remove('saved')},2000);}
+}
+
+// ─── progress ──────────────────────────────────────────
+function renderProgress(){
+  const bwDate=document.getElementById('bwDate');
+  if(bwDate&&!bwDate.value)bwDate.value=new Date().toISOString().slice(0,10);
+  document.getElementById('bwTags').innerHTML=(ST.bwLog||[]).slice().reverse().slice(0,6).map(e=>`<div class="bw-tag">${e.d}: <strong>${e.v}lbs</strong></div>`).join('');
+
+  const tot=totalDone();let tv=0;
+  Object.values(ST.logs||{}).forEach(e=>{if(e.done&&e.w&&e.r)tv+=parseFloat(e.w)*(parseInt(e.r)||1);});
+  const bw=ST.bwLog||[],lat=bw.length?bw[bw.length-1].v:null,fst=bw.length?bw[0].v:null;
+
+  document.getElementById('prGrid').innerHTML=`
+    <div class="pc"><div class="pc-t">Program Completion</div><div class="pc-s">${tot} of ${16*6} sessions</div>
+      <div class="pb-bg"><div class="pb-f" style="width:${(tot/(16*6)*100).toFixed(1)}%"></div></div>
+      <div class="pb-p">${(tot/(16*6)*100).toFixed(0)}%</div></div>
+    <div class="pc"><div class="pc-t">Total Volume Lifted</div><div class="pc-s">Cumulative lbs</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:500;color:var(--g);margin-top:8px">${tv>0?Math.round(tv).toLocaleString()+' lbs':'Log sets to see'}</div></div>
+    <div class="pc"><div class="pc-t">Body Weight</div><div class="pc-s">→ goal 135 lbs</div>
+      ${lat?`<div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:500;color:var(--g);margin-top:8px">${lat} lbs</div>
+      <div style="font-size:10px;color:var(--ink3);margin-top:2px">${fst&&fst>lat?'−'+(fst-lat).toFixed(1)+' lbs':''} · ${lat>135?(lat-135).toFixed(1)+' to goal':'🎉 Goal reached!'}</div>`
+      :`<div style="font-size:11px;color:var(--ink3);margin-top:8px">Log weight to track</div>`}</div>
+    <div class="pc"><div class="pc-t">Week Streak</div><div class="pc-s">≥4 sessions/week</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:500;color:var(--g);margin-top:8px">${wkStr()} weeks 🔥</div></div>`;
+
+  // PRs
+  const prs=[];
+  Object.keys(S_DATA).forEach(day=>{
+    const sess=S_DATA[day];if(!sess?.sections)return;
+    sess.sections.forEach(sec=>sec.items?.forEach(ex=>{
+      if(ex.isCore||ex.isStretch)return;
+      const b=getATB(day,ex.id);if(b)prs.push({n:ex.n,sub:ex.sub,b});
+    }));
+  });
+  document.getElementById('prBlock').innerHTML=prs.length?
+    `<table class="olt" style="width:100%"><thead><tr><th>Exercise</th><th>Best Set</th><th>Volume</th><th>Week</th></tr></thead>
+    <tbody>${prs.sort((a,b)=>b.b.vol-a.b.vol).map(r=>`<tr>
+      <td><div class="on-nm">${r.n}</div><div class="on-sb">${r.sub}</div></td>
+      <td><div class="ov">${r.b.w}lb×${r.b.r}</div></td>
+      <td><div class="op">${Math.round(r.b.vol)}lbs vol</div></td>
+      <td><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink3)">Wk${r.b.week}</div></td>
+    </tr>`).join('')}</tbody></table>`
+    :`<div style="padding:20px;text-align:center;font-size:12px;color:var(--ink3)">Log sets to see personal records.</div>`;
+
+  document.getElementById('phBlk').innerHTML=PHASES.map(p=>{
+    const t=p.weeks.length*6,dn=p.weeks.reduce((a,w)=>a+DAYS.filter(d=>ST.dayDone[dk(w,d)]).length,0);
+    const pct=Math.round(dn/t*100);
+    return`<div style="margin-bottom:11px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <div style="font-size:12px;font-weight:600">${p.label}: ${p.sub}</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--g)">${pct}%</div>
+      </div>
+      <div class="pb-bg"><div class="pb-f" style="width:${pct}%;background:${p.c}"></div></div>
+      <div style="font-size:10px;color:var(--ink3);margin-top:2px">${dn}/${t} sessions</div>
+    </div>`;
+  }).join('');
+}
+function logBW(){
+  const d=document.getElementById('bwDate')?.value,v=document.getElementById('bwVal')?.value;
+  if(!d||!v)return;if(!ST.bwLog)ST.bwLog=[];
+  ST.bwLog=ST.bwLog.filter(e=>e.d!==d);ST.bwLog.push({d,v:parseFloat(v)});
+  ST.bwLog.sort((a,b)=>a.d.localeCompare(b.d));
+  document.getElementById('bwVal').value='';lsSave();renderProgress();
+}
+
+// ─── view switch ───────────────────────────────────────
+function sv(id,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(`v-${id}`).classList.add('on');
+  if(btn)btn.classList.add('on');
+  if(id==='home')renderHome();
+  if(id==='plan'){
+    if(ST.sessOpen&&document.getElementById('sessDetail').style.display!=='none'){
+      renderSess(ST.sessOpen.w,ST.sessOpen.d);
+    }else{
+      document.getElementById('planBrowse').style.display='block';
+      document.getElementById('sessDetail').style.display='none';
+      renderBrowse();
+    }
+  }
+  if(id==='progress')renderProgress();
+}
+
+// ─── init ──────────────────────────────────────────────
+lsLoad();
+if(!ST.startDate){ST.startDate=new Date().toISOString().slice(0,10);lsSave();}
+ST.planWeek=curWk();
+renderHome();renderBrowse();
+</script>
+</body>
+</html>
